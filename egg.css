@@ -1,0 +1,27 @@
+/* egg UI — zero-dependency, semantic HTML/CSS/JS UI library
+ * https://github.com/asmatrahman/egg (drop-in entry point, no build required)
+ */
+
+@layer tokens, base, layout, components, utilities;
+
+@import url("./src/css/00-tokens.css");
+@import url("./src/css/01-base.css");
+@import url("./src/css/02-layout.css");
+@import url("./src/css/button.css");
+@import url("./src/css/form.css");
+@import url("./src/css/card.css");
+@import url("./src/css/table.css");
+@import url("./src/css/alert.css");
+@import url("./src/css/badge.css");
+@import url("./src/css/empty.css");
+@import url("./src/css/feedback.css");
+@import url("./src/css/avatar.css");
+@import url("./src/css/accordion.css");
+@import url("./src/css/nav.css");
+@import url("./src/css/dialog.css");
+@import url("./src/css/popover.css");
+@import url("./src/css/tabs.css");
+@import url("./src/css/toast.css");
+@import url("./src/css/primitives.css");
+@import url("./src/css/chat.css");
+@import url("./src/css/extras.css");

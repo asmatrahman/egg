@@ -1,0 +1,185 @@
+@layer components {
+  :where(
+    button,
+    [type="submit"],
+    [type="reset"],
+    [type="button"],
+    a[data-button]
+  ):where(:not([role="tab"], [role="menuitem"], [role="option"], [data-command-item], [data-cal-day], [data-plain])),
+  ::file-selector-button {
+    --_btn-bg: var(--primary);
+    --_btn-fg: var(--primary-foreground);
+    --_btn-border: transparent;
+    --_btn-hover: color-mix(in srgb, var(--primary) 88%, var(--background));
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 2.25rem;
+    padding: var(--space-2) var(--space-4);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    color: var(--_btn-fg);
+    background-color: var(--_btn-bg);
+    border: 1px solid var(--_btn-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-xs);
+    user-select: none;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) ease,
+      border-color var(--dur-fast) ease,
+      color var(--dur-fast) ease,
+      transform var(--dur-fast) var(--ease-out);
+  }
+
+  :where(
+    button,
+    [type="submit"],
+    [type="reset"],
+    [type="button"],
+    a[data-button]
+  ):where(:not([role="tab"], [role="menuitem"], [data-plain])):disabled,
+  :where(button, a[data-button])[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :where(
+      button,
+      [type="submit"],
+      [type="reset"],
+      [type="button"],
+      a[data-button]
+    ):where(:not([role="tab"], [role="menuitem"], [data-command-item], [data-cal-day], [data-plain])):hover:not(:disabled) {
+      background-color: var(--_btn-hover);
+    }
+  }
+
+  :where(
+    button,
+    [type="submit"],
+    [type="reset"],
+    [type="button"],
+    a[data-button]
+  ):where(:not([role="tab"], [role="menuitem"], [data-plain])):active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  /* Variants */
+  :where(button, [type="submit"], [type="reset"], [type="button"], a[data-button])[data-variant="secondary"] {
+    --_btn-bg: var(--secondary);
+    --_btn-fg: var(--secondary-foreground);
+    --_btn-hover: color-mix(in srgb, var(--secondary) 80%, var(--foreground) 8%);
+    box-shadow: none;
+  }
+
+  :where(button, [type="submit"], [type="reset"], [type="button"], a[data-button])[data-variant="outline"],
+  ::file-selector-button {
+    --_btn-bg: var(--background);
+    --_btn-fg: var(--foreground);
+    --_btn-border: var(--border);
+    --_btn-hover: var(--accent);
+  }
+
+  :where(button, [type="submit"], [type="reset"], [type="button"], a[data-button])[data-variant="ghost"] {
+    --_btn-bg: transparent;
+    --_btn-fg: var(--foreground);
+    --_btn-hover: var(--accent);
+    box-shadow: none;
+  }
+
+  :where(button, [type="submit"], [type="reset"], [type="button"], a[data-button]):is(
+    [data-variant="destructive"],
+    [data-variant="danger"]
+  ) {
+    --_btn-bg: var(--destructive);
+    --_btn-fg: var(--destructive-foreground);
+    --_btn-hover: color-mix(in srgb, var(--destructive) 88%, black);
+  }
+
+  :where(button, [type="submit"], [type="reset"], [type="button"], a[data-button])[data-variant="link"] {
+    --_btn-bg: transparent;
+    --_btn-fg: var(--foreground);
+    --_btn-hover: transparent;
+    min-height: auto;
+    padding: 0;
+    box-shadow: none;
+    text-underline-offset: 0.25em;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :where(button, a[data-button])[data-variant="link"]:hover:not(:disabled) {
+      text-decoration: underline;
+    }
+  }
+
+  ::file-selector-button {
+    margin-inline-end: var(--space-3);
+    padding: var(--space-1) var(--space-3);
+    min-height: 1.75rem;
+    font-size: var(--text-xs);
+    cursor: pointer;
+  }
+
+  /* Sizes */
+  :where(button, [type="submit"], [type="reset"], [type="button"], a[data-button])[data-size="sm"] {
+    min-height: 1.875rem;
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-xs);
+    gap: var(--space-1);
+  }
+
+  :where(button, [type="submit"], [type="reset"], [type="button"], a[data-button])[data-size="lg"] {
+    min-height: 2.625rem;
+    padding: var(--space-2) var(--space-6);
+    font-size: var(--text-base);
+  }
+
+  :where(button, [type="submit"], [type="reset"], [type="button"], a[data-button])[data-size="icon"] {
+    width: 2.25rem;
+    min-height: 2.25rem;
+    padding: 0;
+  }
+
+  :where(button, [type="submit"], [type="reset"], [type="button"], a[data-button])[data-size="icon-sm"] {
+    width: 1.875rem;
+    min-height: 1.875rem;
+    padding: 0;
+  }
+
+  /* Attached button group */
+  [role="group"][data-attached] {
+    display: inline-flex;
+  }
+
+  [role="group"][data-attached] > :where(button, a[data-button]) {
+    border-radius: 0;
+  }
+
+  [role="group"][data-attached] > :first-child {
+    border-start-start-radius: var(--radius-md);
+    border-end-start-radius: var(--radius-md);
+  }
+
+  [role="group"][data-attached] > :last-child {
+    border-start-end-radius: var(--radius-md);
+    border-end-end-radius: var(--radius-md);
+  }
+
+  [role="group"][data-attached] > :not(:first-child) {
+    margin-inline-start: -1px;
+  }
+
+  [role="group"][data-attached] > :focus-visible {
+    position: relative;
+    z-index: 1;
+  }
+}

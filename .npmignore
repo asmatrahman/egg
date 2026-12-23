@@ -1,0 +1,8 @@
+# Contribute & security reporting live on GitHub
+.github
+docs
+.git
+.gitignore
+Makefile
+CHANGELOG.md
+*.log

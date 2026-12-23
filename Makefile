@@ -1,0 +1,81 @@
+PKG_MGR := $(shell for c in bun pnpm npm; do command -v $$c >/dev/null 2>&1 && echo $$c && break; done)
+
+.PHONY: dist css js themes check serve size clean publish
+
+CSS_FILES = src/css/00-tokens.css \
+            src/css/01-base.css \
+            src/css/02-layout.css \
+            src/css/button.css \
+            src/css/form.css \
+            src/css/card.css \
+            src/css/table.css \
+            src/css/alert.css \
+            src/css/badge.css \
+            src/css/empty.css \
+            src/css/feedback.css \
+            src/css/avatar.css \
+            src/css/accordion.css \
+            src/css/nav.css \
+            src/css/dialog.css \
+            src/css/popover.css \
+            src/css/tabs.css \
+            src/css/toast.css \
+            src/css/primitives.css \
+            src/css/chat.css \
+            src/css/extras.css
+
+dist: check css js themes size
+
+css:
+	@mkdir -p dist
+	@printf '%s\n\n' '@layer tokens, base, layout, components, utilities;' > dist/egg.css
+	@cat $(CSS_FILES) >> dist/egg.css
+	@esbuild dist/egg.css --minify --outfile=dist/egg.min.css
+	@gzip -9 -k -f dist/egg.min.css
+	@echo "CSS: $$(wc -c < dist/egg.min.css | tr -d ' ') bytes (minified)"
+
+js:
+	@mkdir -p dist
+	@esbuild egg.js --bundle --format=iife --outfile=dist/egg.js
+	@esbuild egg.js --bundle --format=iife --minify --outfile=dist/egg.min.js
+	@gzip -9 -k -f dist/egg.min.js
+	@echo "JS:  $$(wc -c < dist/egg.min.js | tr -d ' ') bytes (minified)"
+
+themes:
+	@mkdir -p dist
+	@esbuild themes.js --bundle --format=esm --outfile=dist/themes.js
+	@esbuild themes.js --bundle --format=esm --minify --outfile=dist/themes.min.js
+	@gzip -9 -k -f dist/themes.min.js
+	@echo "Themes: $$(wc -c < dist/themes.min.js | tr -d ' ') bytes (minified)"
+
+check:
+	@for f in egg.js themes.js docs/*.js src/js/*.js; do \
+		node --check "$$f" || exit 1; \
+	done
+	@echo "JS syntax check passed."
+
+serve:
+	@python3 -m http.server 8765 || python -m http.server 8765
+
+size:
+	@echo ""
+	@echo "Bundle:"
+	@echo "CSS (src):      $$(wc -c < dist/egg.css | tr -d ' ') bytes"
+	@echo "CSS (min):      $$(wc -c < dist/egg.min.css | tr -d ' ') bytes"
+	@echo "CSS (gzip):     $$(wc -c < dist/egg.min.css.gz | tr -d ' ') bytes"
+	@echo ""
+	@echo "JS (src):       $$(wc -c < dist/egg.js | tr -d ' ') bytes"
+	@echo "JS (min):       $$(wc -c < dist/egg.min.js | tr -d ' ') bytes"
+	@echo "JS (gzip):      $$(wc -c < dist/egg.min.js.gz | tr -d ' ') bytes"
+	@echo ""
+	@echo "Themes (min):   $$(wc -c < dist/themes.min.js | tr -d ' ') bytes"
+	@echo "Themes (gzip):  $$(wc -c < dist/themes.min.js.gz | tr -d ' ') bytes"
+
+clean:
+	@rm -rf dist
+
+publish: clean dist
+	@test -n "$(PKG_MGR)" || { echo "error: (bun, pnpm, npm) not found"; exit 1; }
+	@rm -f dist/*.gz
+	@echo "Publishing @asmatrahman/egg with $(PKG_MGR)"
+	@$(PKG_MGR) publish --access public

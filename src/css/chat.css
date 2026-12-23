@@ -1,0 +1,253 @@
+@layer components {
+  /* Attachment list & card */
+  [data-attachment-list] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  [data-attachment] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    max-width: 18rem;
+    padding: var(--space-2) var(--space-3);
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    font-size: var(--text-xs);
+  }
+
+  [data-attachment-icon] {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: var(--radius-md);
+    background-color: var(--muted);
+    color: var(--muted-foreground);
+  }
+
+  [data-attachment-meta] {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.3;
+  }
+
+  [data-attachment-meta] strong {
+    font-weight: var(--font-medium);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  [data-attachment-meta] small {
+    font-size: 0.6875rem;
+    color: var(--muted-foreground);
+  }
+
+  /* Chat Bubble */
+  [data-bubble] {
+    max-width: min(80%, 34rem);
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    border-radius: var(--radius-xl);
+    background-color: var(--muted);
+    color: var(--foreground);
+    border-end-start-radius: var(--radius-sm);
+  }
+
+  [data-bubble="user"] {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    border-end-start-radius: var(--radius-xl);
+    border-end-end-radius: var(--radius-sm);
+    align-self: flex-end;
+  }
+
+  [data-bubble="system"] {
+    max-width: 100%;
+    align-self: center;
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
+    background: transparent;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-full);
+  }
+
+  /* Message row */
+  [data-message] {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  [data-message="user"] {
+    flex-direction: row-reverse;
+  }
+
+  [data-message-body] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 0;
+    flex: 1;
+  }
+
+  [data-message="user"] > [data-message-body] {
+    align-items: flex-end;
+  }
+
+  [data-message-head] {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+  }
+
+  [data-message-head] strong {
+    font-weight: var(--font-medium);
+    color: var(--foreground);
+  }
+
+  [data-message-head] time {
+    color: var(--muted-foreground);
+  }
+
+  /* Message Scroller */
+  [data-message-scroller] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-height: 24rem;
+    overflow-y: auto;
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    background-color: var(--card);
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+  }
+
+  /* Trace timeline (AI / workflow execution steps) */
+  [data-trace] {
+    display: flex;
+    flex-direction: column;
+    padding-inline-start: var(--space-5);
+    border-inline-start: 1px solid var(--border);
+    margin-inline-start: var(--space-2);
+    gap: var(--space-3);
+  }
+
+  [data-trace-step] {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background-color: var(--card);
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-sm);
+  }
+
+  [data-trace-step]::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(var(--space-5) * -1 - 0.34rem);
+    inset-block-start: 1rem;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: var(--radius-full);
+    background-color: var(--background);
+    border: 2px solid var(--muted-foreground);
+  }
+
+  [data-trace-step][data-status="done"]::before {
+    background-color: var(--success);
+    border-color: var(--success);
+  }
+
+  [data-trace-step][data-status="running"]::before {
+    background-color: var(--warning);
+    border-color: var(--warning);
+  }
+
+  [data-trace-step][data-status="error"]::before {
+    background-color: var(--destructive);
+    border-color: var(--destructive);
+  }
+
+  [data-trace-step] > details {
+    border-bottom: 0;
+  }
+
+  [data-trace-step] > details > summary {
+    padding-block: 0;
+    font-size: var(--text-sm);
+  }
+
+  [data-trace-step] > details > :not(summary) {
+    padding-block: var(--space-2) 0;
+    font-size: var(--text-xs);
+    font-family: var(--font-mono);
+  }
+
+  [data-trace-head] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  [data-trace-head] time,
+  [data-trace-head] small {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Questionnaire */
+  [data-questionnaire] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    background-color: var(--card);
+  }
+
+  [data-questionnaire] > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  [data-questionnaire] fieldset {
+    border: 0;
+    padding: 0;
+    gap: var(--space-2);
+  }
+
+  [data-questionnaire-option] {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    font-weight: var(--font-normal);
+    transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+  }
+
+  [data-questionnaire-option]:has(input:checked) {
+    border-color: var(--primary);
+    background-color: color-mix(in srgb, var(--accent) 50%, var(--background));
+  }
+}

@@ -1,0 +1,58 @@
+@layer components {
+  /* Semantic <article> acts as a shadcn-style Card out of the box */
+  :where(article:not([data-plain]), [data-card]) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding: var(--space-6);
+    background-color: var(--card);
+    color: var(--card-foreground);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xs);
+  }
+
+  :is(article:not([data-plain]), [data-card]) > header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  :is(article:not([data-plain]), [data-card]) > header > :is(h1, h2, h3, h4, h5, h6) {
+    margin: 0;
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold);
+    line-height: var(--leading-tight);
+    letter-spacing: -0.02em;
+  }
+
+  :is(article:not([data-plain]), [data-card]) > header > p {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--muted-foreground);
+  }
+
+  :is(article:not([data-plain]), [data-card]) > footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    margin-top: auto;
+  }
+
+  :is(article:not([data-plain]), [data-card]) > footer[data-align="between"] {
+    justify-content: space-between;
+  }
+
+  :is(article:not([data-plain]), [data-card]) > footer[data-align="start"] {
+    justify-content: flex-start;
+  }
+
+  /* Tighter card variant for dense KPIs / dashboards */
+  :is(article[data-size="sm"], [data-card="sm"]) {
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+  }
+}

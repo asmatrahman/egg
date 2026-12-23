@@ -1,0 +1,105 @@
+@layer components {
+  /* Native <progress> & <meter> */
+  progress,
+  meter {
+    appearance: none;
+    width: 100%;
+    height: 0.5rem;
+    border: 0;
+    border-radius: var(--radius-full);
+    background-color: var(--secondary);
+    overflow: hidden;
+  }
+
+  progress::-webkit-progress-bar {
+    background-color: var(--secondary);
+    border-radius: var(--radius-full);
+  }
+
+  progress::-webkit-progress-value {
+    background-color: var(--primary);
+    border-radius: var(--radius-full);
+    transition: inline-size var(--dur-drawer) var(--ease-out);
+  }
+
+  progress::-moz-progress-bar {
+    background-color: var(--primary);
+    border-radius: var(--radius-full);
+  }
+
+  progress:indeterminate {
+    position: relative;
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--primary) 50%,
+      transparent 100%
+    );
+    background-size: 50% 100%;
+    background-repeat: no-repeat;
+    animation: egg-indeterminate 1.25s var(--ease-in-out) infinite;
+  }
+
+  meter::-webkit-meter-bar {
+    background: var(--secondary);
+    border: 0;
+    border-radius: var(--radius-full);
+  }
+
+  meter::-webkit-meter-optimum-value { background: var(--success); border-radius: var(--radius-full); }
+  meter::-webkit-meter-suboptimum-value { background: var(--warning); border-radius: var(--radius-full); }
+  meter::-webkit-meter-even-less-good-value { background: var(--destructive); border-radius: var(--radius-full); }
+
+  @keyframes egg-indeterminate {
+    from { background-position: -60% 0; }
+    to { background-position: 160% 0; }
+  }
+
+  /* Skeleton placeholder */
+  [data-skeleton] {
+    display: block;
+    min-height: 1rem;
+    border-radius: var(--radius-md);
+    background-color: var(--muted);
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--background) 55%, transparent) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: egg-shimmer 1.6s ease-in-out infinite;
+  }
+
+  [data-skeleton="circle"] {
+    border-radius: var(--radius-full);
+    aspect-ratio: 1;
+  }
+
+  @keyframes egg-shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+
+  /* Spinner (fast perceived-performance rotation) */
+  egg-spinner {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+    border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+    border-top-color: currentColor;
+    border-radius: var(--radius-full);
+    animation: egg-spin 0.65s linear infinite;
+  }
+
+  @keyframes egg-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-skeleton] {
+      background-image: none;
+    }
+  }
+}

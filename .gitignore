@@ -1,0 +1,23 @@
+# Build & packaging outputs
+dist/
+_site/
+*.tgz
+
+# Dependencies (in case tools are installed locally)
+node_modules/
+
+# Environment & credentials (never commit tokens)
+.env
+.env.*
+.npmrc
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
