@@ -1,0 +1,13 @@
+<section class="docs-block" data-demo>
+  {% if title %}<div class="docs-block-head"><h3>{{ title }}</h3>{% if desc %}<p>{{ desc | safe }}</p>{% endif %}</div>{% endif %}
+  <div class="docs-demo-tabs" role="tablist">
+    <button type="button" data-demo-tab="preview" aria-selected="true">Preview</button>
+    <button type="button" data-demo-tab="code" aria-selected="false">Code</button>
+  </div>
+  <div class="docs-demo-stage">{{ body | safe }}</div>
+  <div class="docs-code-wrap" hidden>
+    <egg-code-block filename="{{ filename | default(value='example.html') }}" lang="{{ lang | default(value='html') }}">
+      <pre><code data-lang="{{ lang | default(value='html') }}">{{ body | trim }}</code></pre>
+    </egg-code-block>
+  </div>
+</section>

@@ -21,3 +21,10 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+# Zola docs build output & synced bundles
+docs/public/
+docs/static/egg.min.css
+docs/static/egg.min.js
+docs/static/themes.js
+docs/static/themes.min.js

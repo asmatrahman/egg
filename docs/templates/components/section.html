@@ -1,186 +1,7 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <title>Components — egg UI</title>
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="stylesheet" href="../egg.css">
-  <link rel="stylesheet" href="./docs.css">
-  <script type="module" src="../egg.js"></script>
-  <script type="module" src="./docs.js"></script>
-</head>
-<body>
-  <!-- Sticky top bar -->
-  <header class="docs-topbar">
-    <div class="docs-topbar-left">
-      <button type="button" class="docs-mobile-btn" data-variant="ghost" data-size="icon-sm" command="show-modal" commandfor="mobile-nav" aria-label="Open menu">
-        <svg data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-      <a href="./index.html" class="docs-brand" aria-label="Egg UI">
-        <svg class="egg-mark" width="24" height="24" viewBox="0 0 120 120" aria-hidden="true">
-          <g transform="translate(-10, 1)">
-            <path class="egg-mark-shell" d="M70 12C49 12 34 39 34 66c0 23 15 40 36 40s36-17 36-40C106 39 91 12 70 12Z"/>
-            <path class="egg-mark-rim" d="M70 17C53 17 40 42 40 66c0 20 12 35 30 35" fill="none" stroke-width="2"/>
-            <circle cx="70" cy="69" r="25" fill="none" stroke="#FF9500" stroke-width="1.6" stroke-dasharray="2 3" opacity=".6"/>
-            <circle cx="70" cy="69" r="19" fill="#FF9500" opacity=".24"/>
-            <circle cx="70" cy="69" r="17" fill="#FF9500"/>
-            <ellipse cx="64" cy="62" rx="4" ry="5" fill="#FFFFFF" opacity=".75"/>
-            <circle cx="61" cy="58" r="1.8" fill="#FFFFFF"/>
-          </g>
-        </svg>
-        <span>egg<span style="color: #FF9500;">ui</span></span>
-      </a>
-      <nav class="docs-top-links" aria-label="Primary">
-        <a href="./index.html">Home</a>
-        <a href="./index.html#/usage">Docs</a>
-        <a href="./components.html" aria-current="page">Components</a>
-        <a href="./index.html#/recipes">Recipes</a>
-        <a href="#cmp-chart">Charts</a>
-        <a href="./index.html#/customizing">Themes</a>
-        <a href="./theme-maker.html">Create</a>
-      </nav>
-    </div>
+{% extends "base.html" %}
 
-    <div class="docs-topbar-right">
-      <button type="button" class="docs-search-trigger" data-variant="outline" data-size="sm" command="show-modal" commandfor="egg-cmd-dialog" aria-label="Search documentation">
-        <span>Search documentation…</span>
-        <kbd>⌘K</kbd>
-      </button>
-      <span class="docs-topbar-sep" aria-hidden="true"></span>
-      <egg-dropdown align="end">
-        <button type="button" data-variant="ghost" data-size="sm">
-          Theme
-          <svg data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div role="menu" style="padding: var(--space-3); min-width: 13.5rem; gap: var(--space-3);">
-          <div data-field style="gap: var(--space-1);">
-            <label for="top-preset" style="font-size: var(--text-xs);">Palette</label>
-            <select id="top-preset" data-preset-select class="docs-select-auto" style="width: 100%;">
-              <option value="zinc">Zinc</option>
-              <option value="slate">Slate</option>
-              <option value="amber">Amber</option>
-              <option value="blue">Blue</option>
-              <option value="rose">Rose</option>
-            </select>
-          </div>
-          <div data-field style="gap: var(--space-1);">
-            <label for="top-radius" style="font-size: var(--text-xs);">Radius</label>
-            <select id="top-radius" data-radius-select class="docs-select-auto" style="width: 100%;">
-              <option value="0px">0 (Sharp)</option>
-              <option value="0.25rem">0.25rem</option>
-              <option value="0.5rem" selected>0.5rem (Default)</option>
-              <option value="0.75rem">0.75rem</option>
-              <option value="1rem">1rem (Pill)</option>
-            </select>
-          </div>
-        </div>
-      </egg-dropdown>
-      <span class="docs-topbar-sep" aria-hidden="true"></span>
-      <egg-theme-toggle></egg-theme-toggle>
-    </div>
-  </header>
+{% block content %}
 
-  <!-- Mobile sidebar drawer -->
-  <dialog id="mobile-nav" data-sheet="left" closedby="any" aria-labelledby="mobile-nav-title">
-    <header>
-      <h2 id="mobile-nav-title">Components</h2>
-      <p>Jump to any component.</p>
-    </header>
-    <section data-stack style="--gap: 2px;">
-      <a href="#cmp-typography" class="docs-sidebar-link">Typography</a>
-      <a href="#cmp-accordion" class="docs-sidebar-link">Accordion</a>
-      <a href="#cmp-alert" class="docs-sidebar-link">Alert</a>
-      <a href="#cmp-avatar" class="docs-sidebar-link">Avatar</a>
-      <a href="#cmp-badge" class="docs-sidebar-link">Badge</a>
-      <a href="#cmp-button" class="docs-sidebar-link">Button</a>
-      <a href="#cmp-card" class="docs-sidebar-link">Card</a>
-      <a href="#cmp-dialog" class="docs-sidebar-link">Dialog &amp; Sheet</a>
-      <a href="#cmp-dropdown" class="docs-sidebar-link">Dropdown &amp; Tooltip</a>
-      <a href="#cmp-empty" class="docs-sidebar-link">Empty</a>
-      <a href="#cmp-form" class="docs-sidebar-link">Forms</a>
-      <a href="#cmp-nav" class="docs-sidebar-link">Navigation</a>
-      <a href="#cmp-progress" class="docs-sidebar-link">Progress &amp; Skeleton</a>
-      <a href="#cmp-table" class="docs-sidebar-link">Table</a>
-      <a href="#cmp-tabs" class="docs-sidebar-link">Tabs &amp; Toggle</a>
-      <a href="#cmp-toast" class="docs-sidebar-link">Toast</a>
-      <hr style="margin-block: var(--space-3);">
-      <a href="./index.html" class="docs-sidebar-link">&larr; Back to Home</a>
-      <a href="./theme-maker.html" class="docs-sidebar-link">Theme Maker</a>
-    </section>
-  </dialog>
-
-  <div class="docs-shell">
-    <!-- Persistent left sidebar (uses egg's own [data-sidebar] + [data-scroll-area]) -->
-    <aside data-sidebar class="docs-sidebar" aria-label="Component list">
-      <div class="docs-sidebar-scroll" data-scroll-area style="border: 0; border-radius: 0;">
-        <a href="./index.html" class="docs-sidebar-link">Home</a>
-        <a href="./index.html#/usage" class="docs-sidebar-link">Usage</a>
-        <a href="./index.html#/recipes" class="docs-sidebar-link">Recipes</a>
-        <a href="./theme-maker.html" class="docs-sidebar-link">Theme Maker</a>
-        <a href="./index.html#/customizing" class="docs-sidebar-link">Customizing</a>
-
-        <details class="docs-sidebar-group" open>
-          <summary>Components</summary>
-          <nav aria-label="Components" data-scrollspy>
-            <a href="#cmp-typography" class="docs-sidebar-link" aria-current="page">Typography</a>
-            <a href="#cmp-accordion" class="docs-sidebar-link">Accordion</a>
-            <a href="#cmp-alert" class="docs-sidebar-link">Alert</a>
-            <a href="#cmp-avatar" class="docs-sidebar-link">Avatar</a>
-            <a href="#cmp-badge" class="docs-sidebar-link">Badge</a>
-            <a href="#cmp-button" class="docs-sidebar-link">Button</a>
-            <a href="#cmp-card" class="docs-sidebar-link">Card</a>
-            <a href="#cmp-dialog" class="docs-sidebar-link">Dialog &amp; Sheet</a>
-            <a href="#cmp-dropdown" class="docs-sidebar-link">Dropdown &amp; Tooltip</a>
-            <a href="#cmp-empty" class="docs-sidebar-link">Empty</a>
-            <a href="#cmp-form" class="docs-sidebar-link">Forms</a>
-            <a href="#cmp-nav" class="docs-sidebar-link">Navigation</a>
-            <a href="#cmp-progress" class="docs-sidebar-link">Progress &amp; Skeleton</a>
-            <a href="#cmp-table" class="docs-sidebar-link">Table</a>
-            <a href="#cmp-tabs" class="docs-sidebar-link">Tabs &amp; Toggle</a>
-            <a href="#cmp-toast" class="docs-sidebar-link">Toast</a>
-          </nav>
-        </details>
-
-        <details class="docs-sidebar-group" open>
-          <summary>Extended</summary>
-          <nav aria-label="Extended components" data-scrollspy>
-            <a href="#cmp-aspect-ratio" class="docs-sidebar-link">Aspect Ratio</a>
-            <a href="#cmp-attachment" class="docs-sidebar-link">Attachment</a>
-            <a href="#cmp-calendar" class="docs-sidebar-link">Calendar &amp; Date Picker</a>
-            <a href="#cmp-carousel" class="docs-sidebar-link">Carousel</a>
-            <a href="#cmp-chart" class="docs-sidebar-link">Chart</a>
-            <a href="#cmp-chat" class="docs-sidebar-link">Bubble &amp; Message</a>
-            <a href="#cmp-code-block" class="docs-sidebar-link">Code Block</a>
-            <a href="#cmp-combobox" class="docs-sidebar-link">Select &amp; Combobox</a>
-            <a href="#cmp-command" class="docs-sidebar-link">Command</a>
-            <a href="#cmp-context-menu" class="docs-sidebar-link">Context Menu</a>
-            <a href="#cmp-data-table" class="docs-sidebar-link">Data Table</a>
-            <a href="#cmp-direction" class="docs-sidebar-link">Direction</a>
-            <a href="#cmp-hover-card" class="docs-sidebar-link">Hover Card</a>
-            <a href="#cmp-item" class="docs-sidebar-link">Item &amp; Marker</a>
-            <a href="#cmp-menubar" class="docs-sidebar-link">Menubar &amp; Nav Menu</a>
-            <a href="#cmp-otp" class="docs-sidebar-link">Input OTP</a>
-            <a href="#cmp-questionnaire" class="docs-sidebar-link">Questionnaire</a>
-            <a href="#cmp-resizable" class="docs-sidebar-link">Resizable</a>
-            <a href="#cmp-scroll-area" class="docs-sidebar-link">Scroll Area</a>
-            <a href="#cmp-sidebar" class="docs-sidebar-link">Sidebar</a>
-            <a href="#cmp-toggle" class="docs-sidebar-link">Toggle</a>
-            <a href="#cmp-trace" class="docs-sidebar-link">Trace</a>
-          </nav>
-        </details>
-      </div>
-
-      <div class="docs-sidebar-foot">
-        <button type="button" id="sidebar-theme-btn" class="docs-theme-btn" data-variant="outline" data-size="sm">
-          <svg data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-          <span id="sidebar-theme-label">Theme: System</span>
-        </button>
-      </div>
-    </aside>
-
-    <main class="docs-main">
       <h1 class="docs-page-title">Components</h1>
       <p class="docs-page-lead">Every semantic tag and lightweight custom element in <code>egg</code> — live and copy-ready.</p>
 
@@ -398,7 +219,7 @@
       <section id="cmp-nav" class="docs-block" data-demo>
         <div class="docs-block-head"><h3>Navigation</h3><p>Breadcrumb and pagination using semantic <code>&lt;nav&gt;</code> landmarks.</p></div>
         <div class="docs-demo-stage" data-stack>
-          <nav aria-label="Breadcrumb"><ol><li><a href="./index.html">Home</a></li><li><a href="./components.html">Components</a></li><li><span aria-current="page">Breadcrumb</span></li></ol></nav>
+          <nav aria-label="Breadcrumb"><ol><li><a href="{{ get_url(path='/') }}">Home</a></li><li><a href="{{ get_url(path='components/') }}">Components</a></li><li><span aria-current="page">Breadcrumb</span></li></ol></nav>
           <nav aria-label="Pagination"><ul><li><a href="#cmp-nav">&larr; Prev</a></li><li><a href="#cmp-nav">1</a></li><li><a href="#cmp-nav" aria-current="page">2</a></li><li><a href="#cmp-nav">3</a></li><li><a href="#cmp-nav">Next &rarr;</a></li></ul></nav>
         </div>
       </section>
@@ -608,7 +429,7 @@ window.egg.toast.promise(saveTask(), {
         <div class="docs-block-head"><h3>Code Block</h3><p><code>&lt;egg-code-block filename="app.js"&gt;</code> adds a header and built-in Copy button.</p></div>
         <div class="docs-demo-stage">
           <egg-code-block filename="app.js" lang="js">
-            <pre><code data-lang="js">import { toast } from '../egg.js';
+            <pre><code data-lang="js">import { toast } from '@asmatrahman/egg';
 
 toast.success('Copied from egg-code-block!');</code></pre>
           </egg-code-block>
@@ -911,35 +732,11 @@ toast.success('Copied from egg-code-block!');</code></pre>
         </div>
       </section>
 
-      <footer class="docs-footer">
-        <span>Built by <a href="https://asmatrahman.com" target="_blank" rel="noopener">Asmat Rahman</a> · <a href="https://github.com/asmatrahman/egg" target="_blank" rel="noopener">GitHub</a></span>
-        <a href="./index.html">Back to Home</a>
-      </footer>
-    </main>
-  </div>
+      
+{% endblock content %}
 
-  <!-- Command Palette dialog (Ctrl/Cmd+K) -->
-  <egg-command hotkey>
-    <dialog id="egg-cmd-dialog" data-command closedby="any" aria-label="Command palette">
-      <div data-command-input>
-        <svg data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="search" placeholder="Type a command or search components…" aria-label="Search commands">
-      </div>
-      <div data-command-list>
-        <div data-command-group>Pages</div>
-        <button type="button" data-command-item data-value="Home" onclick="location.href='./index.html'">Home <kbd>H</kbd></button>
-        <button type="button" data-command-item data-value="Theme Maker" onclick="location.href='./theme-maker.html'">Theme Maker <kbd>T</kbd></button>
-        <div data-command-group>Jump to</div>
-        <button type="button" data-command-item data-value="Toast" onclick="location.hash='#cmp-toast'">Toast</button>
-        <button type="button" data-command-item data-value="Data Table" onclick="location.hash='#cmp-data-table'">Data Table</button>
-        <button type="button" data-command-item data-value="Calendar" onclick="location.hash='#cmp-calendar'">Calendar</button>
-        <button type="button" data-command-item data-value="Chart" onclick="location.hash='#cmp-chart'">Chart</button>
-        <div data-command-empty hidden>No results found.</div>
-      </div>
-    </dialog>
-  </egg-command>
-
-  <!-- Overlay demos -->
+{% block dialogs %}
+<!-- Overlay demos -->
   <dialog id="demo-dialog" closedby="any" aria-labelledby="demo-dialog-title">
     <form method="dialog">
       <header>
@@ -988,5 +785,5 @@ toast.success('Copied from egg-code-block!');</code></pre>
       <button type="button" command="close" commandfor="sheet-bottom">Save goal</button>
     </footer>
   </dialog>
-</body>
-</html>
+
+{% endblock dialogs %}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Page not found — {{ config.title }}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ get_url(path='assets/favicon.svg') }}">
+  <link rel="stylesheet" href="{{ get_url(path='egg.min.css') }}">
+</head>
+<body data-container="sm" style="min-height:100dvh;display:grid;place-items:center;padding:2rem;">
+  <div data-empty style="width:100%;max-width:28rem;">
+    <div data-empty-icon aria-hidden="true">404</div>
+    <h2>Page not found</h2>
+    <p>The page you are looking for doesn't exist or has moved.</p>
+    <div data-row>
+      <a href="{{ get_url(path='/') }}" data-button data-size="sm">Go Home</a>
+      <a href="{{ get_url(path='components/') }}" data-button data-variant="outline" data-size="sm">Components</a>
+    </div>
+  </div>
+</body>
+</html>

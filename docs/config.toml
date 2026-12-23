@@ -1,0 +1,21 @@
+base_url = "https://asmatrahman.github.io/egg/"
+title = "Egg UI"
+description = "Tiny, zero-dependency semantic HTML/CSS/JS UI library with a shadcn/ui aesthetic, 66 components, and 50 curated themes."
+compile_sass = false
+build_search_index = false
+generate_sitemap = true
+generate_robots_txt = true
+
+[markdown]
+highlight_code = false
+
+[markdown.highlighting]
+theme = "one-dark-pro"
+
+[extra]
+author = "Asmat Rahman"
+author_url = "https://asmatrahman.com"
+github_url = "https://github.com/asmatrahman/egg"
+npm_package = "@asmatrahman/egg"
+bundle_size = "21.5 KB gzip (minified)"
+twitter = "@asmatrahman_"

@@ -1,6 +1,6 @@
 // egg UI Theme Maker — zero-dependency visual token studio (docs-only)
-import { toast } from "../egg.js";
-import { THEMES, THEME_GROUPS } from "../themes.js";
+const toast = window.egg.toast;
+import { THEMES, THEME_GROUPS } from "./themes.js";
 
 const COLOR_GROUPS = [
   {

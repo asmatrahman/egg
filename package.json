@@ -59,7 +59,6 @@
     "egg.css",
     "egg.js",
     "themes.js",
-    "assets",
     "src",
     "skills",
     "README.md",
@@ -71,8 +70,8 @@
     "./src/js/*.js"
   ],
   "scripts": {
-    "check": "node -e \"const fs=require('fs'),cp=require('child_process');const files=['egg.js','themes.js','docs/docs.js','docs/theme-maker.js',...fs.readdirSync('src/js').filter(f=>f.endsWith('.js')).map(f=>'src/js/'+f)];for(const f of files)cp.execFileSync('node',['--check',f],{stdio:'inherit'});console.log('Checked '+files.length+' JS files.');\"",
-    "dev": "python -m http.server 8080",
+    "check": "node -e \"const fs=require('fs'),cp=require('child_process');const files=['egg.js','themes.js','docs/static/docs.js','docs/static/theme-maker.js',...fs.readdirSync('src/js').filter(f=>f.endsWith('.js')).map(f=>'src/js/'+f)];for(const f of files)cp.execFileSync('node',['--check',f],{stdio:'inherit'});console.log('Checked '+files.length+' JS files.');\"",
+    "dev": "zola --root docs serve",
     "prepublishOnly": "npm run check && node -e \"if(!require('fs').existsSync('dist/egg.min.js'))throw new Error('Missing dist/ bundles. Run make dist first.');\""
   },
   "publishConfig": {

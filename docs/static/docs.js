@@ -1,7 +1,7 @@
 // egg UI docs helpers — zero-build routing, Preview/Code toggle, copy, & tiny syntax highlighter
-import { toast } from '../egg.js';
-import { getTheme, setTheme } from '../src/js/theme.js';
-import { THEMES, THEME_GROUPS, TOP_10_IDS, applyThemeTokens, clearThemeTokens } from '../themes.js';
+const toast = window.egg.toast;
+const { get: getTheme, set: setTheme } = window.egg.theme;
+import { THEMES, THEME_GROUPS, TOP_10_IDS, applyThemeTokens, clearThemeTokens } from './themes.js';
 
 const VIEWS = ['home', 'usage', 'recipes', 'customizing'];
 const hasViews = document.querySelectorAll('.docs-view').length > 0;
@@ -102,7 +102,7 @@ if (topThemesWrap) {
       b.setAttribute('aria-pressed', String(b === card));
     });
     if (customizeLink) {
-      customizeLink.href = `./theme-maker.html?theme=${id}`;
+      customizeLink.href = `${window.EGG_BASE || "/"}theme-maker/?theme=${id}`;
       customizeLink.textContent = `Customize ${th.name} →`;
     }
     toast.success(`Previewing ${th.name}`, { description: th.mood, duration: 2200 });
@@ -114,7 +114,7 @@ if (topThemesWrap) {
       b.setAttribute('aria-pressed', 'false');
     });
     if (customizeLink) {
-      customizeLink.href = './theme-maker.html';
+      customizeLink.href = (window.EGG_BASE || '/') + 'theme-maker/';
       customizeLink.textContent = 'Explore all 50 →';
     }
     toast('Reset to default theme', { duration: 1800 });

@@ -5,7 +5,7 @@ import './src/js/dropdown.js';
 import './src/js/toggle-group.js';
 import './src/js/tooltip.js';
 import './src/js/avatar.js';
-import './src/js/theme.js';
+import { getTheme, setTheme } from './src/js/theme.js';
 import './src/js/code-block.js';
 import './src/js/otp.js';
 import './src/js/command.js';
@@ -16,6 +16,7 @@ import './src/js/widgets.js';
 import { toast, toastPromise, setPosition, clearToasts } from './src/js/toast.js';
 
 const api = window.egg || (window.egg = {});
+api.theme = { get: getTheme, set: setTheme };
 api.toast = toast;
 api.toast.success = (title, opts = {}) => toast(title, { ...opts, variant: 'success' });
 api.toast.info = (title, opts = {}) => toast(title, { ...opts, variant: 'info' });
@@ -25,7 +26,7 @@ api.toast.promise = toastPromise;
 api.toast.setPosition = setPosition;
 api.toast.clear = clearToasts;
 
-export { toast, toastPromise, setPosition, clearToasts };
+export { toast, toastPromise, setPosition, clearToasts, getTheme, setTheme };
 
 // Progressive enhancement: fill native <input type="range"> track in WebKit/Chromium
 function syncRange(el) {

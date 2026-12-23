@@ -42,20 +42,23 @@ jobs:
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
       - name: Check out release tag
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           ref: refs/tags/${{ steps.release.outputs.tag }}
           fetch-depth: 0
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: "22"
+          node-version: "24"
           registry-url: "https://registry.npmjs.org"
 
-      - name: Install esbuild
-        run: npm install -g esbuild@0.25.0
+      - name: Syntax check all JS files
+        run: |
+          for f in egg.js themes.js docs/static/docs.js docs/static/theme-maker.js src/js/*.js; do
+            node --check "$f"
+          done
 
       - name: Sync package version from release tag
         env:
@@ -63,6 +66,9 @@ jobs:
         run: |
           VERSION="${RELEASE_TAG#v}"
           npm version "$VERSION" --no-git-tag-version --allow-same-version
+
+      - name: Install esbuild
+        run: npm install -g esbuild@0.25.0
 
       - name: Build minified dist bundles
         run: make dist && rm -f dist/*.gz

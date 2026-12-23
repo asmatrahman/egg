@@ -27,35 +27,39 @@ CSS_FILES = src/css/00-tokens.css \
 dist: check css js themes size
 
 css:
-	@mkdir -p dist
+	@mkdir -p dist docs/static
 	@printf '%s\n\n' '@layer tokens, base, layout, components, utilities;' > dist/egg.css
 	@cat $(CSS_FILES) >> dist/egg.css
 	@esbuild dist/egg.css --minify --outfile=dist/egg.min.css
 	@gzip -9 -k -f dist/egg.min.css
+	@cp dist/egg.min.css docs/static/egg.min.css
 	@echo "CSS: $$(wc -c < dist/egg.min.css | tr -d ' ') bytes (minified)"
 
 js:
-	@mkdir -p dist
+	@mkdir -p dist docs/static
 	@esbuild egg.js --bundle --format=iife --outfile=dist/egg.js
 	@esbuild egg.js --bundle --format=iife --minify --outfile=dist/egg.min.js
 	@gzip -9 -k -f dist/egg.min.js
+	@cp dist/egg.min.js docs/static/egg.min.js
 	@echo "JS:  $$(wc -c < dist/egg.min.js | tr -d ' ') bytes (minified)"
 
 themes:
-	@mkdir -p dist
+	@mkdir -p dist docs/static
 	@esbuild themes.js --bundle --format=esm --outfile=dist/themes.js
 	@esbuild themes.js --bundle --format=esm --minify --outfile=dist/themes.min.js
 	@gzip -9 -k -f dist/themes.min.js
+	@cp dist/themes.js docs/static/themes.js
+	@cp dist/themes.min.js docs/static/themes.min.js
 	@echo "Themes: $$(wc -c < dist/themes.min.js | tr -d ' ') bytes (minified)"
 
 check:
-	@for f in egg.js themes.js docs/*.js src/js/*.js; do \
+	@for f in egg.js themes.js docs/static/*.js src/js/*.js; do \
 		node --check "$$f" || exit 1; \
 	done
 	@echo "JS syntax check passed."
 
 serve:
-	@python3 -m http.server 8765 || python -m http.server 8765
+	@cd docs && zola serve
 
 size:
 	@echo ""

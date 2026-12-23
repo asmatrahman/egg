@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}{% if page.title %}{{ page.title }} — {{ config.title }}{% elif section.title %}{{ section.title }} — {{ config.title }}{% else %}{{ config.title }} — Zero-dependency semantic HTML UI library{% endif %}{% endblock title %}</title>
+  <meta name="description" content="{% if page.description %}{{ page.description }}{% elif section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}">
+  <meta name="theme-color" content="#18181b" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{% if page.title %}{{ page.title }} — {{ config.title }}{% elif section.title %}{{ section.title }} — {{ config.title }}{% else %}{{ config.title }}{% endif %}">
+  <meta property="og:description" content="{% if page.description %}{{ page.description }}{% elif section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}">
+  {% if current_url %}<meta property="og:url" content="{{ current_url }}">
+  <link rel="canonical" href="{{ current_url }}">{% endif %}
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="{{ config.extra.twitter }}">
+  <link rel="icon" type="image/svg+xml" href="{{ get_url(path='assets/favicon.svg') }}">
+  <link rel="stylesheet" href="{{ get_url(path='egg.min.css') }}">
+  <link rel="stylesheet" href="{{ get_url(path='docs.css') }}">
+  {% block extra_css %}{% endblock extra_css %}
+  <script>window.EGG_BASE = "{{ get_url(path='/') }}";</script>
+  <script src="{{ get_url(path='egg.min.js') }}" defer></script>
+  {% block extra_js %}<script type="module" src="{{ get_url(path='docs.js') }}"></script>{% endblock extra_js %}
+</head>
+<body>
+  <header class="docs-topbar">
+    <div class="docs-topbar-left">
+      {% block mobile_btn %}
+      <button type="button" class="docs-mobile-btn" data-variant="ghost" data-size="icon-sm" command="show-modal" commandfor="mobile-nav" aria-label="Open menu">
+        <svg data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      {% endblock mobile_btn %}
+      <a href="{{ get_url(path='/') }}" class="docs-brand" aria-label="Egg UI">
+        <svg class="egg-mark" width="24" height="24" viewBox="0 0 120 120" aria-hidden="true">
+          <g transform="translate(-10, 1)">
+            <path class="egg-mark-shell" d="M70 12C49 12 34 39 34 66c0 23 15 40 36 40s36-17 36-40C106 39 91 12 70 12Z"/>
+            <path class="egg-mark-rim" d="M70 17C53 17 40 42 40 66c0 20 12 35 30 35" fill="none" stroke-width="2"/>
+            <circle cx="70" cy="69" r="25" fill="none" stroke="#FF9500" stroke-width="1.6" stroke-dasharray="2 3" opacity=".6"/>
+            <circle cx="70" cy="69" r="19" fill="#FF9500" opacity=".24"/>
+            <circle cx="70" cy="69" r="17" fill="#FF9500"/>
+            <ellipse cx="64" cy="62" rx="4" ry="5" fill="#FFFFFF" opacity=".75"/>
+            <circle cx="61" cy="58" r="1.8" fill="#FFFFFF"/>
+          </g>
+        </svg>
+        <span>egg<span style="color: #FF9500;">ui</span></span>
+      </a>
+      <nav class="docs-top-links" aria-label="Primary">
+        <a href="{{ get_url(path='/') }}" {% if current_path is defined and current_path == "/" %}aria-current="page"{% endif %}>Home</a>
+        <a href="{{ get_url(path='usage/') }}" {% if current_path is defined and current_path is starting_with("/usage") %}aria-current="page"{% endif %}>Docs</a>
+        <a href="{{ get_url(path='components/') }}" {% if current_path is defined and current_path is starting_with("/components") %}aria-current="page"{% endif %}>Components</a>
+        <a href="{{ get_url(path='recipes/') }}" {% if current_path is defined and current_path is starting_with("/recipes") %}aria-current="page"{% endif %}>Recipes</a>
+        <a href="{{ get_url(path='components/') }}#cmp-chart">Charts</a>
+        <a href="{{ get_url(path='customizing/') }}" {% if current_path is defined and current_path is starting_with("/customizing") %}aria-current="page"{% endif %}>Themes</a>
+        <a href="{{ get_url(path='theme-maker/') }}" {% if current_path is defined and current_path is starting_with("/theme-maker") %}aria-current="page"{% endif %}>Create</a>
+      </nav>
+    </div>
+
+    <div class="docs-topbar-right">
+      {% block topbar_right %}
+      <button type="button" class="docs-search-trigger" data-variant="outline" data-size="sm" command="show-modal" commandfor="egg-cmd-dialog" aria-label="Search documentation">
+        <span>Search documentation…</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <span class="docs-topbar-sep" aria-hidden="true"></span>
+      <egg-dropdown align="end">
+        <button type="button" data-variant="ghost" data-size="sm">
+          Theme
+          <svg data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div role="menu" style="padding: var(--space-3); min-width: 13.5rem; gap: var(--space-3);">
+          <div data-field style="gap: var(--space-1);">
+            <label for="top-preset" style="font-size: var(--text-xs);">Palette</label>
+            <select id="top-preset" data-preset-select class="docs-select-auto" style="width: 100%;"><option value="default">Default (Zinc)</option></select>
+          </div>
+          <div data-field style="gap: var(--space-1);">
+            <label for="top-radius" style="font-size: var(--text-xs);">Radius</label>
+            <select id="top-radius" data-radius-select class="docs-select-auto" style="width: 100%;"><option value="0.5rem">0.5rem</option></select>
+          </div>
+        </div>
+      </egg-dropdown>
+      <span class="docs-topbar-sep" aria-hidden="true"></span>
+      {% endblock topbar_right %}
+      <egg-theme-toggle></egg-theme-toggle>
+    </div>
+  </header>
+
+  {% block layout %}
+  <dialog id="mobile-nav" data-sheet="left" closedby="any" aria-labelledby="mobile-nav-title">
+    <header>
+      <h2 id="mobile-nav-title">Egg UI</h2>
+      <p>Navigate docs &amp; components.</p>
+    </header>
+    <section data-stack style="--gap: 2px;">
+      <a href="{{ get_url(path='/') }}" class="docs-sidebar-link">Home</a>
+      <a href="{{ get_url(path='usage/') }}" class="docs-sidebar-link">Usage</a>
+      <a href="{{ get_url(path='recipes/') }}" class="docs-sidebar-link">Recipes</a>
+      <a href="{{ get_url(path='theme-maker/') }}" class="docs-sidebar-link">Theme Maker</a>
+      <a href="{{ get_url(path='customizing/') }}" class="docs-sidebar-link">Customizing</a>
+      <hr style="margin-block: var(--space-3);">
+      <a href="{{ get_url(path='components/') }}" class="docs-sidebar-link">All components</a>
+    </section>
+  </dialog>
+
+  <div class="docs-shell">
+    <aside data-sidebar class="docs-sidebar" aria-label="Documentation">
+      <div class="docs-sidebar-scroll" data-scroll-area style="border: 0; border-radius: 0;">
+        <a href="{{ get_url(path='/') }}" class="docs-sidebar-link" {% if current_path is defined and current_path == "/" %}aria-current="page"{% endif %}>Home</a>
+        <a href="{{ get_url(path='usage/') }}" class="docs-sidebar-link" {% if current_path is defined and current_path is starting_with("/usage") %}aria-current="page"{% endif %}>Usage</a>
+        <a href="{{ get_url(path='recipes/') }}" class="docs-sidebar-link" {% if current_path is defined and current_path is starting_with("/recipes") %}aria-current="page"{% endif %}>Recipes</a>
+        <a href="{{ get_url(path='theme-maker/') }}" class="docs-sidebar-link">Theme Maker</a>
+        <a href="{{ get_url(path='customizing/') }}" class="docs-sidebar-link" {% if current_path is defined and current_path is starting_with("/customizing") %}aria-current="page"{% endif %}>Customizing</a>
+
+        <details class="docs-sidebar-group" open>
+          <summary>Components</summary>
+          <nav aria-label="Components" {% if current_path is defined and current_path is starting_with("/components") %}data-scrollspy{% endif %}>
+            <a href="{{ get_url(path='components/') }}" class="docs-sidebar-link" {% if current_path is defined and current_path is starting_with("/components") %}aria-current="page"{% endif %}>All components</a>
+            <a href="{{ get_url(path='components/') }}#cmp-typography" class="docs-sidebar-link">Typography</a>
+            <a href="{{ get_url(path='components/') }}#cmp-accordion" class="docs-sidebar-link">Accordion</a>
+            <a href="{{ get_url(path='components/') }}#cmp-alert" class="docs-sidebar-link">Alert</a>
+            <a href="{{ get_url(path='components/') }}#cmp-avatar" class="docs-sidebar-link">Avatar</a>
+            <a href="{{ get_url(path='components/') }}#cmp-badge" class="docs-sidebar-link">Badge</a>
+            <a href="{{ get_url(path='components/') }}#cmp-button" class="docs-sidebar-link">Button</a>
+            <a href="{{ get_url(path='components/') }}#cmp-card" class="docs-sidebar-link">Card</a>
+            <a href="{{ get_url(path='components/') }}#cmp-dialog" class="docs-sidebar-link">Dialog &amp; Sheet</a>
+            <a href="{{ get_url(path='components/') }}#cmp-dropdown" class="docs-sidebar-link">Dropdown &amp; Tooltip</a>
+            <a href="{{ get_url(path='components/') }}#cmp-empty" class="docs-sidebar-link">Empty</a>
+            <a href="{{ get_url(path='components/') }}#cmp-form" class="docs-sidebar-link">Forms</a>
+            <a href="{{ get_url(path='components/') }}#cmp-nav" class="docs-sidebar-link">Navigation</a>
+            <a href="{{ get_url(path='components/') }}#cmp-progress" class="docs-sidebar-link">Progress &amp; Skeleton</a>
+            <a href="{{ get_url(path='components/') }}#cmp-table" class="docs-sidebar-link">Table</a>
+            <a href="{{ get_url(path='components/') }}#cmp-tabs" class="docs-sidebar-link">Tabs &amp; Toggle</a>
+            <a href="{{ get_url(path='components/') }}#cmp-toast" class="docs-sidebar-link">Toast</a>
+            <a href="{{ get_url(path='components/') }}#cmp-calendar" class="docs-sidebar-link">Calendar &amp; Date Picker</a>
+            <a href="{{ get_url(path='components/') }}#cmp-chart" class="docs-sidebar-link">Chart</a>
+            <a href="{{ get_url(path='components/') }}#cmp-code-block" class="docs-sidebar-link">Code Block</a>
+            <a href="{{ get_url(path='components/') }}#cmp-combobox" class="docs-sidebar-link">Select &amp; Combobox</a>
+            <a href="{{ get_url(path='components/') }}#cmp-command" class="docs-sidebar-link">Command</a>
+            <a href="{{ get_url(path='components/') }}#cmp-data-table" class="docs-sidebar-link">Data Table</a>
+            <a href="{{ get_url(path='components/') }}#cmp-otp" class="docs-sidebar-link">Input OTP</a>
+            <a href="{{ get_url(path='components/') }}#cmp-trace" class="docs-sidebar-link">Trace</a>
+          </nav>
+        </details>
+      </div>
+
+      <div class="docs-sidebar-foot">
+        <button type="button" id="sidebar-theme-btn" class="docs-theme-btn" data-variant="outline" data-size="sm">
+          <svg data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span id="sidebar-theme-label">Theme</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="docs-main">
+      {% block content %}{% endblock content %}
+
+      <footer class="docs-footer">
+        <span>Built by <a href="{{ config.extra.author_url }}" target="_blank" rel="noopener">{{ config.extra.author }}</a> · <a href="{{ config.extra.github_url }}" target="_blank" rel="noopener">GitHub</a></span>
+        <span>{{ config.extra.bundle_size }}</span>
+      </footer>
+    </main>
+  </div>
+
+  <egg-command hotkey>
+    <dialog id="egg-cmd-dialog" data-command closedby="any" aria-label="Command palette">
+      <div data-command-input>
+        <svg data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" placeholder="Search pages or components…" aria-label="Search">
+      </div>
+      <div data-command-list>
+        <div data-command-group>Pages</div>
+        <button type="button" data-command-item data-value="Home" onclick="location.href='{{ get_url(path='/') }}'">Home</button>
+        <button type="button" data-command-item data-value="Usage" onclick="location.href='{{ get_url(path='usage/') }}'">Usage</button>
+        <button type="button" data-command-item data-value="Recipes" onclick="location.href='{{ get_url(path='recipes/') }}'">Recipes</button>
+        <button type="button" data-command-item data-value="Customizing" onclick="location.href='{{ get_url(path='customizing/') }}'">Customizing</button>
+        <button type="button" data-command-item data-value="Components" onclick="location.href='{{ get_url(path='components/') }}'">Components</button>
+        <button type="button" data-command-item data-value="Theme Maker" onclick="location.href='{{ get_url(path='theme-maker/') }}'">Theme Maker</button>
+        <div data-command-group>Popular Components</div>
+        <button type="button" data-command-item data-value="Button" onclick="location.href='{{ get_url(path='components/') }}#cmp-button'">Button</button>
+        <button type="button" data-command-item data-value="Dialog" onclick="location.href='{{ get_url(path='components/') }}#cmp-dialog'">Dialog &amp; Sheet</button>
+        <button type="button" data-command-item data-value="Toast" onclick="location.href='{{ get_url(path='components/') }}#cmp-toast'">Toast</button>
+        <button type="button" data-command-item data-value="Data Table" onclick="location.href='{{ get_url(path='components/') }}#cmp-data-table'">Data Table</button>
+        <button type="button" data-command-item data-value="Calendar" onclick="location.href='{{ get_url(path='components/') }}#cmp-calendar'">Calendar &amp; Date Picker</button>
+        <div data-command-empty hidden>No results found.</div>
+      </div>
+    </dialog>
+  </egg-command>
+  {% endblock layout %}
+
+  {% block dialogs %}{% endblock dialogs %}
+</body>
+</html>

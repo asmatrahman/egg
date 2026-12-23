@@ -1,4 +1,4 @@
-name: Deploy Docs to GitHub Pages
+name: Deploy Docs to GitHub Pages (Zola)
 
 on:
   push:
@@ -14,52 +14,42 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 
+env:
+  ZOLA_VERSION: "0.22.1"
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: "22"
+          node-version: "24"
 
       - name: Install esbuild
         run: npm install -g esbuild@0.25.0
 
-      - name: Build minified dist bundles
+      - name: Build minified dist bundles and sync to docs/static
         run: make dist
 
-      - name: Prepare static site
+      - name: Install Zola v${{ env.ZOLA_VERSION }}
         run: |
-          mkdir -p _site
-          cp -r docs/. _site/
-          node -e "
-            const fs = require('fs');
-            for (const f of fs.readdirSync('_site')) {
-              if (!/\.(html|js)$/.test(f)) continue;
-              const p = '_site/' + f;
-              let s = fs.readFileSync(p, 'utf8');
-              s = s.replaceAll('../egg.', './egg.')
-                   .replaceAll('../themes.', './themes.')
-                   .replaceAll('../assets/', './assets/')
-                   .replaceAll('../src/', './src/');
-              fs.writeFileSync(p, s);
-            }
-          "
-          cp egg.css egg.js themes.js _site/
-          cp -r dist src assets skills _site/
-          grep -rn '\.\./egg\.' _site/ && exit 1 || echo "All paths rewritten cleanly."
+          curl -fsSL "https://github.com/getzola/zola/releases/download/v${ZOLA_VERSION}/zola-v${ZOLA_VERSION}-x86_64-unknown-linux-gnu.tar.gz" | tar -xz -C /usr/local/bin
+          zola --version
+
+      - name: Build Zola site
+        run: zola --root docs build --base-url https://asmatrahman.github.io/egg/ --output-dir "$GITHUB_WORKSPACE/_site"
 
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: "_site"
 
@@ -72,4 +62,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
