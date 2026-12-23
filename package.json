@@ -1,6 +1,6 @@
 {
   "name": "@asmatrahman/egg",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Tiny, zero-dependency, semantic HTML/CSS/JS UI library with a shadcn/ui aesthetic, 66 components, 50 curated themes, and no build setup required.",
   "license": "MIT",
   "type": "module",
@@ -57,7 +57,9 @@
   ],
   "sideEffects": [
     "*.css",
+    "./egg.js",
     "./egg.min.js",
+    "./src/js/*.js",
     "./js/*.js"
   ],
   "scripts": {

@@ -70,6 +70,7 @@ stage:
 	@cp README.md dist/pkg/README.md
 	@cp LICENSE dist/pkg/LICENSE
 	@node -e "const fs=require('fs');const pkg=JSON.parse(fs.readFileSync('package.json','utf8'));delete pkg.scripts;fs.writeFileSync('dist/pkg/package.json',JSON.stringify(pkg,null,2)+'\n');"
+	@node -e "const fs=require('fs');const sz=fs.statSync('dist/pkg/egg.min.js').size;if(sz<30000)throw new Error('egg.min.js too small ('+sz+' bytes) — check sideEffects/tree-shaking!');console.log('Verified egg.min.js size:',sz,'bytes');"
 	@echo "Staged npm package in dist/pkg/"
 
 serve:

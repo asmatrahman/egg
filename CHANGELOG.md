@@ -4,6 +4,12 @@ All notable changes to **@asmatrahman/egg** will be documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-24
+
+### Fixed
+- **Critical bundle fix:** Added `./egg.js` and `./src/js/*.js` back to `package.json` `sideEffects` so `esbuild` no longer tree-shakes out 13 Web Component modules when building `egg.min.js` (restoring the full `~46.3 kB` bundle).
+- Added a minimum bundle-size guard in `make stage` to prevent publishing an accidentally tree-shaken `egg.min.js`.
+
 ## [1.0.0] - 2026-12-24
 
 ### Added
