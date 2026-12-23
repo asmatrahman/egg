@@ -38,9 +38,22 @@ jobs:
         run: |
           mkdir -p _site
           cp -r docs/. _site/
-          sed -i 's|\(href\|src\)=\"\.\./egg\.|\1=\"./egg.|g; s|\.\./themes\.js|./themes.js|g; s|\.\./assets/|./assets/|g; s|\.\./src/|./src/|g' _site/*.html _site/*.js
+          node -e "
+            const fs = require('fs');
+            for (const f of fs.readdirSync('_site')) {
+              if (!/\.(html|js)$/.test(f)) continue;
+              const p = '_site/' + f;
+              let s = fs.readFileSync(p, 'utf8');
+              s = s.replaceAll('../egg.', './egg.')
+                   .replaceAll('../themes.', './themes.')
+                   .replaceAll('../assets/', './assets/')
+                   .replaceAll('../src/', './src/');
+              fs.writeFileSync(p, s);
+            }
+          "
           cp egg.css egg.js themes.js _site/
           cp -r dist src assets skills _site/
+          grep -rn '\.\./egg\.' _site/ && exit 1 || echo "All paths rewritten cleanly."
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
