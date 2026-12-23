@@ -1,0 +1,109 @@
+@layer components {
+  /* Top navigation bar */
+  header[data-navbar] {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    background-color: color-mix(in srgb, var(--background) 85%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  header[data-navbar] > [data-container],
+  header[data-navbar] > nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 3.5rem;
+  }
+
+  nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  nav li + li {
+    margin-top: 0;
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    min-height: 2rem;
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--muted-foreground);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+  }
+
+  nav a[aria-current="page"] {
+    color: var(--foreground);
+    background-color: var(--accent);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    nav a:hover {
+      color: var(--foreground);
+      background-color: var(--accent);
+    }
+  }
+
+  /* Breadcrumb */
+  nav[aria-label="Breadcrumb"] ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--muted-foreground);
+  }
+
+  nav[aria-label="Breadcrumb"] li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+  }
+
+  nav[aria-label="Breadcrumb"] li + li::before {
+    content: "/";
+    color: color-mix(in srgb, var(--muted-foreground) 60%, transparent);
+    user-select: none;
+  }
+
+  nav[aria-label="Breadcrumb"] a {
+    padding: 0;
+    min-height: auto;
+  }
+
+  nav[aria-label="Breadcrumb"] [aria-current="page"] {
+    color: var(--foreground);
+    font-weight: var(--font-medium);
+    background: none;
+  }
+
+  /* Pagination */
+  nav[aria-label="Pagination"] ul {
+    justify-content: center;
+    gap: var(--space-1);
+  }
+
+  nav[aria-label="Pagination"] a[aria-current="page"] {
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-xs);
+  }
+}

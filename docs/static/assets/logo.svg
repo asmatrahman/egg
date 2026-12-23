@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 420 120"
+     role="img"
+     aria-labelledby="logo-title logo-desc">
+
+  <title id="logo-title">Egg UI</title>
+  <desc id="logo-desc">Dark glossy egg icon with an orange yolk, followed by the Egg UI wordmark.</desc>
+
+  <defs>
+    <linearGradient id="egg-shell" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#252B37"/>
+      <stop offset="100%" stop-color="#11141A"/>
+    </linearGradient>
+
+    <linearGradient id="egg-yolk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFD43A"/>
+      <stop offset="52%" stop-color="#FF9500"/>
+      <stop offset="100%" stop-color="#FF6B00"/>
+    </linearGradient>
+
+    <filter id="yolk-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+
+  <!-- Egg icon -->
+  <g>
+    <path
+      d="M70 12C49 12 34 39 34 66c0 23 15 40 36 40s36-17 36-40C106 39 91 12 70 12Z"
+      fill="url(#egg-shell)"/>
+    <path
+      d="M70 17C53 17 40 42 40 66c0 20 12 35 30 35"
+      fill="none" stroke="#FFFFFF" stroke-opacity=".09" stroke-width="2"/>
+    <circle cx="70" cy="69" r="25" fill="none" stroke="#FF9500" stroke-width="1.4" stroke-dasharray="2 3" opacity=".55"/>
+    <circle cx="70" cy="69" r="18" fill="#FF9500" opacity=".3" filter="url(#yolk-glow)"/>
+    <circle cx="70" cy="69" r="17" fill="url(#egg-yolk)"/>
+    <ellipse cx="64" cy="62" rx="4" ry="5" fill="#FFFFFF" opacity=".75"/>
+    <circle cx="61" cy="58" r="1.8" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Wordmark -->
+  <g font-family="Nunito, Arial Rounded MT Bold, ui-sans-serif, system-ui, sans-serif"
+     font-size="64"
+     font-weight="750"
+     letter-spacing="-3">
+    <text x="132" y="80" fill="#1E232D">egg</text>
+    <text x="247" y="80" fill="#FF9500">ui</text>
+  </g>
+</svg>

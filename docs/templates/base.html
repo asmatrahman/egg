@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  {% set og_image = get_url(path='assets/eggui.png') %}
+  <title>{% block title %}{% if current_path is defined and current_path != "/" and page is defined and page.title %}{{ page.title }} | {{ config.title }}{% elif current_path is defined and current_path != "/" and section is defined and section.title %}{{ section.title }} | {{ config.title }}{% else %}{{ config.extra.home_title }}{% endif %}{% endblock title %}</title>
+  <meta name="description" content="{% if current_path is defined and current_path != "/" and page is defined and page.description %}{{ page.description }}{% elif current_path is defined and current_path != "/" and section is defined and section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}">
+  <meta name="keywords" content="{{ config.extra.keywords }}">
+  <meta name="author" content="{{ config.extra.author }}">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#18181b" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ config.title }}">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="{% if current_path is defined and current_path != "/" and page is defined and page.title %}{{ page.title }} | {{ config.title }}{% elif current_path is defined and current_path != "/" and section is defined and section.title %}{{ section.title }} | {{ config.title }}{% else %}{{ config.extra.home_title }}{% endif %}">
+  <meta property="og:description" content="{% if current_path is defined and current_path != "/" and page is defined and page.description %}{{ page.description }}{% elif current_path is defined and current_path != "/" and section is defined and section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}">
+  <meta property="og:image" content="{{ og_image }}">
+  <meta property="og:image:alt" content="Egg UI, a zero-dependency semantic HTML, CSS, and JavaScript UI library preview">
+  {% if current_url is defined and current_url %}<meta property="og:url" content="{{ current_url }}">
+  <link rel="canonical" href="{{ current_url }}">{% endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{% if current_path is defined and current_path != "/" and page is defined and page.title %}{{ page.title }} | {{ config.title }}{% elif current_path is defined and current_path != "/" and section is defined and section.title %}{{ section.title }} | {{ config.title }}{% else %}{{ config.extra.home_title }}{% endif %}">
+  <meta name="twitter:description" content="{% if current_path is defined and current_path != "/" and page is defined and page.description %}{{ page.description }}{% elif current_path is defined and current_path != "/" and section is defined and section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}">
+  <meta name="twitter:image" content="{{ og_image }}">
+  <meta name="twitter:image:alt" content="Egg UI documentation and component preview">
+  <meta name="twitter:creator" content="{{ config.extra.twitter }}">
+  <link rel="alternate" type="text/plain" title="LLM Summary" href="{{ get_url(path='llms.txt') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ get_url(path='assets/favicon.svg') }}">
+  <link rel="stylesheet" href="{{ get_url(path='egg.min.css') }}">
+  <link rel="stylesheet" href="{{ get_url(path='docs.css') }}">
+  {% block extra_css %}{% endblock extra_css %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "{{ config.base_url }}#website",
+        "name": "{{ config.title }}",
+        "url": "{{ config.base_url }}",
+        "description": "{{ config.description }}",
+        "publisher": { "@id": "{{ config.extra.author_url }}#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "{{ config.extra.author_url }}#person",
+        "name": "{{ config.extra.author }}",
+        "url": "{{ config.extra.author_url }}",
+        "sameAs": [
+          "https://github.com/asmatrahman",
+          "https://www.linkedin.com/in/asmatrahman",
+          "https://x.com/asmatrahman_"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "{{ config.base_url }}#software",
+        "name": "Egg UI",
+        "alternateName": "{{ config.extra.npm_package }}",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "softwareVersion": "{{ config.extra.version }}",
+        "description": "{{ config.description }}",
+        "url": "{{ config.base_url }}",
+        "downloadUrl": "{{ config.extra.npm_url }}",
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": { "@id": "{{ config.extra.author_url }}#person" }
+      }{% if current_path is defined and current_path == "/" %},
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Egg UI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Egg UI (@asmatrahman/egg) is a zero-dependency semantic HTML, CSS, and JavaScript UI library featuring shadcn/ui aesthetics, 66 accessible components, 50 curated light and dark themes, and no build step required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Egg UI require React, Tailwind CSS, or a bundler?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Egg UI works in plain HTML with just two CDN links (egg.min.css and egg.min.js) totaling about 22.2 KB gzipped, and also works with npm or any framework."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I install Egg UI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Install via npm with 'npm install @asmatrahman/egg' or load directly from jsDelivr CDN at https://cdn.jsdelivr.net/npm/@asmatrahman/egg@1/egg.min.css and https://cdn.jsdelivr.net/npm/@asmatrahman/egg@1/egg.min.js."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Egg UI support dark mode and custom themes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Egg UI uses CSS color-scheme: light dark and light-dark() tokens automatically, lets you override modes via data-theme='light' or 'dark', and ships 50 curated themes with an interactive Theme Maker."
+            }
+          }
+        ]
+      }{% elif current_url is defined and current_url %},
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "{{ config.base_url }}"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "{% if page is defined and page.title %}{{ page.title }}{% elif section is defined and section.title %}{{ section.title }}{% else %}Docs{% endif %}",
+            "item": "{{ current_url }}"
+          }
+        ]
+      }{% endif %}
+    ]
+  }
+  </script>
+  <script>window.EGG_BASE = "{{ get_url(path='/') }}";</script>
+  <script src="{{ get_url(path='egg.min.js') }}" defer></script>
+  {% block extra_js %}<script type="module" src="{{ get_url(path='docs.js') }}"></script>{% endblock extra_js %}
+</head>
+<body>
+  <header class="docs-topbar">
+    <div class="docs-topbar-left">
+      {% block mobile_btn %}
+      <button type="button" class="docs-mobile-btn" data-variant="ghost" data-size="icon-sm" command="show-modal" commandfor="mobile-nav" aria-label="Open menu">
+        <svg data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      {% endblock mobile_btn %}
+      <a href="{{ get_url(path='/') }}" class="docs-brand" aria-label="Egg UI" title="Egg UI home">
+        <svg class="egg-mark" width="24" height="24" viewBox="0 0 120 120" aria-hidden="true">
+          <g transform="translate(-10, 1)">
+            <path class="egg-mark-shell" d="M70 12C49 12 34 39 34 66c0 23 15 40 36 40s36-17 36-40C106 39 91 12 70 12Z"/>
+            <path class="egg-mark-rim" d="M70 17C53 17 40 42 40 66c0 20 12 35 30 35" fill="none" stroke-width="2"/>
+            <circle cx="70" cy="69" r="25" fill="none" stroke="#FF9500" stroke-width="1.6" stroke-dasharray="2 3" opacity=".6"/>
+            <circle cx="70" cy="69" r="19" fill="#FF9500" opacity=".24"/>
+            <circle cx="70" cy="69" r="17" fill="#FF9500"/>
+            <ellipse cx="64" cy="62" rx="4" ry="5" fill="#FFFFFF" opacity=".75"/>
+            <circle cx="61" cy="58" r="1.8" fill="#FFFFFF"/>
+          </g>
+        </svg>
+        <span>egg<span style="color: #FF9500;">ui</span></span>
+      </a>
+      <nav class="docs-top-links" aria-label="Primary">
+        <a href="{{ get_url(path='/') }}" title="Egg UI Home" {% if current_path is defined and current_path == "/" %}aria-current="page"{% endif %}>Home</a>
+        <a href="{{ get_url(path='usage/') }}" title="Installation and usage docs" {% if current_path is defined and current_path is starting_with(pat="/usage") %}aria-current="page"{% endif %}>Docs</a>
+        <a href="{{ get_url(path='components/') }}" title="Browse all 66 components" {% if current_path is defined and current_path is starting_with(pat="/components") %}aria-current="page"{% endif %}>Components</a>
+        <a href="{{ get_url(path='recipes/') }}" title="UI recipes and patterns" {% if current_path is defined and current_path is starting_with(pat="/recipes") %}aria-current="page"{% endif %}>Recipes</a>
+        <a href="{{ get_url(path='components/') }}#cmp-chart" title="SVG Chart component">Charts</a>
+        <a href="{{ get_url(path='customizing/') }}" title="Theming and CSS tokens" {% if current_path is defined and current_path is starting_with(pat="/customizing") %}aria-current="page"{% endif %}>Themes</a>
+        <a href="{{ get_url(path='theme-maker/') }}" title="Interactive Theme Maker studio" {% if current_path is defined and current_path is starting_with(pat="/theme-maker") %}aria-current="page"{% endif %}>Create</a>
+      </nav>
+    </div>
+
+    <div class="docs-topbar-right">
+      {% block topbar_right %}
+      <button type="button" class="docs-search-trigger" data-variant="outline" data-size="sm" command="show-modal" commandfor="egg-cmd-dialog" aria-label="Search documentation">
+        <span>Search documentation…</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <span class="docs-topbar-sep" aria-hidden="true"></span>
+      <egg-dropdown align="end">
+        <button type="button" data-variant="ghost" data-size="sm">
+          Theme
+          <svg data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div role="menu" style="padding: var(--space-3); min-width: 13.5rem; gap: var(--space-3);">
+          <div data-field style="gap: var(--space-1);">
+            <label for="top-preset" style="font-size: var(--text-xs);">Palette</label>
+            <select id="top-preset" data-preset-select class="docs-select-auto" style="width: 100%;"><option value="default">Default (Zinc)</option></select>
+          </div>
+          <div data-field style="gap: var(--space-1);">
+            <label for="top-radius" style="font-size: var(--text-xs);">Radius</label>
+            <select id="top-radius" data-radius-select class="docs-select-auto" style="width: 100%;"><option value="0.5rem">0.5rem</option></select>
+          </div>
+        </div>
+      </egg-dropdown>
+      <span class="docs-topbar-sep" aria-hidden="true"></span>
+      {% endblock topbar_right %}
+      <a href="{{ config.extra.github_url }}" target="_blank" rel="noopener" title="Egg UI on GitHub" data-button data-variant="ghost" data-size="icon-sm" aria-label="GitHub repository" data-tooltip="GitHub">
+        <svg data-icon viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      </a>
+      <span class="docs-topbar-sep" aria-hidden="true"></span>
+      <egg-theme-toggle></egg-theme-toggle>
+    </div>
+  </header>
+
+  {% block layout %}
+  <dialog id="mobile-nav" data-sheet="left" closedby="any" aria-labelledby="mobile-nav-title">
+    <header>
+      <h2 id="mobile-nav-title">Egg UI</h2>
+      <p>Navigate docs &amp; components.</p>
+    </header>
+    <section data-stack style="--gap: 2px;">
+      <a href="{{ get_url(path='/') }}" title="Egg UI Home" class="docs-sidebar-link">Home</a>
+      <a href="{{ get_url(path='usage/') }}" title="Installation and usage docs" class="docs-sidebar-link">Usage</a>
+      <a href="{{ get_url(path='recipes/') }}" title="UI recipes and patterns" class="docs-sidebar-link">Recipes</a>
+      <a href="{{ get_url(path='theme-maker/') }}" title="Interactive Theme Maker studio" class="docs-sidebar-link">Theme Maker</a>
+      <a href="{{ get_url(path='customizing/') }}" title="Theming and CSS tokens" class="docs-sidebar-link">Customizing</a>
+      <hr style="margin-block: var(--space-3);">
+      <a href="{{ get_url(path='components/') }}" title="Browse all 66 components" class="docs-sidebar-link">All components</a>
+      <a href="{{ config.extra.github_url }}" target="_blank" rel="noopener" title="Egg UI on GitHub" class="docs-sidebar-link">GitHub</a>
+    </section>
+  </dialog>
+
+  <div class="docs-shell">
+    <aside data-sidebar class="docs-sidebar" aria-label="Documentation">
+      <div class="docs-sidebar-scroll" data-scroll-area style="border: 0; border-radius: 0;">
+        <a href="{{ get_url(path='/') }}" title="Egg UI Home" class="docs-sidebar-link" {% if current_path is defined and current_path == "/" %}aria-current="page"{% endif %}>Home</a>
+        <a href="{{ get_url(path='usage/') }}" title="Installation and usage docs" class="docs-sidebar-link" {% if current_path is defined and current_path is starting_with(pat="/usage") %}aria-current="page"{% endif %}>Usage</a>
+        <a href="{{ get_url(path='recipes/') }}" title="UI recipes and patterns" class="docs-sidebar-link" {% if current_path is defined and current_path is starting_with(pat="/recipes") %}aria-current="page"{% endif %}>Recipes</a>
+        <a href="{{ get_url(path='theme-maker/') }}" title="Interactive Theme Maker studio" class="docs-sidebar-link">Theme Maker</a>
+        <a href="{{ get_url(path='customizing/') }}" title="Theming and CSS tokens" class="docs-sidebar-link" {% if current_path is defined and current_path is starting_with(pat="/customizing") %}aria-current="page"{% endif %}>Customizing</a>
+
+        <details class="docs-sidebar-group" open>
+          <summary>Components</summary>
+          <nav aria-label="Components" {% if current_path is defined and current_path is starting_with(pat="/components") %}data-scrollspy{% endif %}>
+            <a href="{{ get_url(path='components/') }}" title="All 66 Egg UI components" class="docs-sidebar-link" {% if current_path is defined and current_path is starting_with(pat="/components") %}aria-current="page"{% endif %}>All components</a>
+            <a href="{{ get_url(path='components/') }}#cmp-typography" title="Typography component" class="docs-sidebar-link">Typography</a>
+            <a href="{{ get_url(path='components/') }}#cmp-accordion" title="Accordion component" class="docs-sidebar-link">Accordion</a>
+            <a href="{{ get_url(path='components/') }}#cmp-alert" title="Alert component" class="docs-sidebar-link">Alert</a>
+            <a href="{{ get_url(path='components/') }}#cmp-avatar" title="Avatar component" class="docs-sidebar-link">Avatar</a>
+            <a href="{{ get_url(path='components/') }}#cmp-badge" title="Badge component" class="docs-sidebar-link">Badge</a>
+            <a href="{{ get_url(path='components/') }}#cmp-button" title="Button component" class="docs-sidebar-link">Button</a>
+            <a href="{{ get_url(path='components/') }}#cmp-card" title="Card component" class="docs-sidebar-link">Card</a>
+            <a href="{{ get_url(path='components/') }}#cmp-dialog" title="Dialog and Sheet components" class="docs-sidebar-link">Dialog &amp; Sheet</a>
+            <a href="{{ get_url(path='components/') }}#cmp-dropdown" title="Dropdown and Tooltip components" class="docs-sidebar-link">Dropdown &amp; Tooltip</a>
+            <a href="{{ get_url(path='components/') }}#cmp-empty" title="Empty state component" class="docs-sidebar-link">Empty</a>
+            <a href="{{ get_url(path='components/') }}#cmp-form" title="Form input components" class="docs-sidebar-link">Forms</a>
+            <a href="{{ get_url(path='components/') }}#cmp-nav" title="Navigation components" class="docs-sidebar-link">Navigation</a>
+            <a href="{{ get_url(path='components/') }}#cmp-progress" title="Progress and Skeleton components" class="docs-sidebar-link">Progress &amp; Skeleton</a>
+            <a href="{{ get_url(path='components/') }}#cmp-table" title="Table component" class="docs-sidebar-link">Table</a>
+            <a href="{{ get_url(path='components/') }}#cmp-tabs" title="Tabs and Toggle components" class="docs-sidebar-link">Tabs &amp; Toggle</a>
+            <a href="{{ get_url(path='components/') }}#cmp-toast" title="Toast notification component" class="docs-sidebar-link">Toast</a>
+            <a href="{{ get_url(path='components/') }}#cmp-calendar" title="Calendar and Date Picker components" class="docs-sidebar-link">Calendar &amp; Date Picker</a>
+            <a href="{{ get_url(path='components/') }}#cmp-chart" title="SVG Chart component" class="docs-sidebar-link">Chart</a>
+            <a href="{{ get_url(path='components/') }}#cmp-code-block" title="Code Block component" class="docs-sidebar-link">Code Block</a>
+            <a href="{{ get_url(path='components/') }}#cmp-combobox" title="Select and Combobox components" class="docs-sidebar-link">Select &amp; Combobox</a>
+            <a href="{{ get_url(path='components/') }}#cmp-command" title="Command Palette component" class="docs-sidebar-link">Command</a>
+            <a href="{{ get_url(path='components/') }}#cmp-data-table" title="Data Table component" class="docs-sidebar-link">Data Table</a>
+            <a href="{{ get_url(path='components/') }}#cmp-otp" title="Input OTP component" class="docs-sidebar-link">Input OTP</a>
+            <a href="{{ get_url(path='components/') }}#cmp-trace" title="Trace component" class="docs-sidebar-link">Trace</a>
+          </nav>
+        </details>
+      </div>
+
+      <div class="docs-sidebar-foot">
+        <button type="button" id="sidebar-theme-btn" class="docs-theme-btn" data-variant="outline" data-size="sm">
+          <svg data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span id="sidebar-theme-label">Theme</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="docs-main">
+      {% block content %}{% endblock content %}
+
+      <footer class="docs-footer">
+        <span>Built by <a href="{{ config.extra.author_url }}" target="_blank" rel="noopener" title="{{ config.extra.author }} website">{{ config.extra.author }}</a> · <a href="{{ config.extra.github_url }}" target="_blank" rel="noopener" title="Egg UI on GitHub">GitHub</a> · <a href="{{ config.extra.npm_url }}" target="_blank" rel="noopener" title="@asmatrahman/egg on npm">npm</a></span>
+        <span>{{ config.extra.bundle_size }}</span>
+      </footer>
+    </main>
+  </div>
+
+  <egg-command hotkey>
+    <dialog id="egg-cmd-dialog" data-command closedby="any" aria-label="Command palette">
+      <div data-command-input>
+        <svg data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" placeholder="Search pages or components…" aria-label="Search">
+      </div>
+      <div data-command-list>
+        <div data-command-group>Pages</div>
+        <button type="button" data-command-item data-value="Home" onclick="location.href='{{ get_url(path='/') }}'">Home</button>
+        <button type="button" data-command-item data-value="Usage" onclick="location.href='{{ get_url(path='usage/') }}'">Usage</button>
+        <button type="button" data-command-item data-value="Recipes" onclick="location.href='{{ get_url(path='recipes/') }}'">Recipes</button>
+        <button type="button" data-command-item data-value="Customizing" onclick="location.href='{{ get_url(path='customizing/') }}'">Customizing</button>
+        <button type="button" data-command-item data-value="Components" onclick="location.href='{{ get_url(path='components/') }}'">Components</button>
+        <button type="button" data-command-item data-value="Theme Maker" onclick="location.href='{{ get_url(path='theme-maker/') }}'">Theme Maker</button>
+        <div data-command-group>Popular Components</div>
+        <button type="button" data-command-item data-value="Button" onclick="location.href='{{ get_url(path='components/') }}#cmp-button'">Button</button>
+        <button type="button" data-command-item data-value="Dialog" onclick="location.href='{{ get_url(path='components/') }}#cmp-dialog'">Dialog &amp; Sheet</button>
+        <button type="button" data-command-item data-value="Toast" onclick="location.href='{{ get_url(path='components/') }}#cmp-toast'">Toast</button>
+        <button type="button" data-command-item data-value="Data Table" onclick="location.href='{{ get_url(path='components/') }}#cmp-data-table'">Data Table</button>
+        <button type="button" data-command-item data-value="Calendar" onclick="location.href='{{ get_url(path='components/') }}#cmp-calendar'">Calendar &amp; Date Picker</button>
+        <div data-command-empty hidden>No results found.</div>
+      </div>
+    </dialog>
+  </egg-command>
+  {% endblock layout %}
+
+  {% block dialogs %}{% endblock dialogs %}
+</body>
+</html>

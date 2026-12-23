@@ -1,0 +1,129 @@
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* Semantic surfaces & inks (shadcn/ui zinc palette) */
+    --background: light-dark(#ffffff, #09090b);
+    --foreground: light-dark(#09090b, #fafafa);
+    --card: light-dark(#ffffff, #09090b);
+    --card-foreground: light-dark(#09090b, #fafafa);
+    --popover: light-dark(#ffffff, #111113);
+    --popover-foreground: light-dark(#09090b, #fafafa);
+
+    --primary: light-dark(#18181b, #fafafa);
+    --primary-foreground: light-dark(#fafafa, #18181b);
+    --secondary: light-dark(#f4f4f5, #27272a);
+    --secondary-foreground: light-dark(#18181b, #fafafa);
+    --muted: light-dark(#f4f4f5, #27272a);
+    --muted-foreground: light-dark(#71717a, #a1a1aa);
+    --accent: light-dark(#f4f4f5, #27272a);
+    --accent-foreground: light-dark(#18181b, #fafafa);
+
+    --destructive: light-dark(#dc2626, #ef4444);
+    --destructive-foreground: #fafafa;
+    --success: light-dark(#15803d, #4ade80);
+    --success-foreground: light-dark(#fafafa, #052e16);
+    --warning: light-dark(#b45309, #fbbf24);
+    --warning-foreground: light-dark(#fafafa, #451a03);
+    --info: light-dark(#2563eb, #60a5fa);
+    --info-foreground: light-dark(#fafafa, #0b192c);
+
+    --border: light-dark(#e4e4e7, #27272a);
+    --input: light-dark(#e4e4e7, #27272a);
+    --ring: light-dark(#a1a1aa, #71717a);
+
+    /* Spacing scale */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+
+    /* Radii (scale from single --radius token) */
+    --radius: 0.5rem;
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-full: 9999px;
+
+    /* Typography */
+    --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 0.9375rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
+    --text-3xl: clamp(1.75rem, 1.45rem + 1.1vw, 2.25rem);
+
+    --leading-tight: 1.25;
+    --leading-normal: 1.5;
+
+    --font-normal: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --font-bold: 700;
+
+    /* Elevation (restrained; hairline borders carry most hierarchy) */
+    --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.05);
+    --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08);
+    --shadow-md: 0 4px 12px -2px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+    --shadow-lg: 0 12px 32px -8px rgb(0 0 0 / 0.22), 0 4px 10px -4px rgb(0 0 0 / 0.08);
+
+    /* Motion (strong ease-out curves, snappy UI durations) */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+    --dur-fast: 120ms;
+    --dur-base: 180ms;
+    --dur-modal: 220ms;
+    --dur-drawer: 300ms;
+
+    /* Stacking (only used for fallback non-top-layer contexts) */
+    --z-sticky: 20;
+    --z-popover: 50;
+    --z-modal: 200;
+    --z-toast: 300;
+  }
+
+  /* Explicit theme overrides (works on :root or any scoped container) */
+  [data-theme="light"] {
+    color-scheme: light;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  /* Shared variant color channel for alerts, badges, and toasts */
+  [data-variant="destructive"],
+  [data-variant="danger"],
+  [data-variant="error"] {
+    --_variant: var(--destructive);
+    --_variant-fg: var(--destructive-foreground);
+  }
+
+  [data-variant="success"] {
+    --_variant: var(--success);
+    --_variant-fg: var(--success-foreground);
+  }
+
+  [data-variant="warning"] {
+    --_variant: var(--warning);
+    --_variant-fg: var(--warning-foreground);
+  }
+
+  [data-variant="info"] {
+    --_variant: var(--info);
+    --_variant-fg: var(--info-foreground);
+  }
+}

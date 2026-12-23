@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="docs-page-title">{{ page.title }}</h1>
+{% if page.description %}<p class="docs-page-lead">{{ page.description }}</p>{% endif %}
+
+<section class="docs-block" data-demo>
+  <div class="docs-block-head">
+    <h3>Split button</h3>
+    <p>Combine <code>[role="group"][data-attached]</code> with <code>&lt;egg-dropdown&gt;</code> for secondary actions.</p>
+  </div>
+  <div class="docs-demo-tabs" role="tablist">
+    <button type="button" data-demo-tab="preview" aria-selected="true">Preview</button>
+    <button type="button" data-demo-tab="code" aria-selected="false">Code</button>
+  </div>
+  <div class="docs-demo-stage">
+    <div role="group" data-attached>
+      <button type="button" onclick="window.egg.toast.success('Saved')">Save</button>
+      <egg-dropdown id="split-dropdown" align="end">
+        <button type="button" data-variant="outline" data-size="icon" aria-label="More save options" style="border-start-start-radius: 0; border-end-start-radius: 0; margin-inline-start: -1px;">
+          <svg data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div role="menu">
+          <button type="button" role="menuitem" data-value="Save as draft">Save as draft</button>
+          <button type="button" role="menuitem" data-value="Save &amp; publish">Save &amp; publish</button>
+          <div role="separator"></div>
+          <button type="button" role="menuitem" data-variant="destructive" data-value="Discard">Discard changes</button>
+        </div>
+      </egg-dropdown>
+    </div>
+  </div>
+  <div class="docs-code-wrap" hidden>
+    <egg-code-block filename="split-button.html" lang="html">
+      <pre><code data-lang="html">&lt;div role="group" data-attached&gt;
+  &lt;button type="button" onclick="window.egg.toast.success('Saved')"&gt;Save&lt;/button&gt;
+  &lt;egg-dropdown align="end"&gt;
+    &lt;button type="button" data-variant="outline" data-size="icon" aria-label="More save options"&gt;
+      &lt;svg data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"&gt;&lt;path d="m6 9 6 6 6-6"/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;div role="menu"&gt;
+      &lt;button type="button" role="menuitem" data-value="Save as draft"&gt;Save as draft&lt;/button&gt;
+      &lt;button type="button" role="menuitem" data-value="Save &amp;amp; publish"&gt;Save &amp;amp; publish&lt;/button&gt;
+      &lt;div role="separator"&gt;&lt;/div&gt;
+      &lt;button type="button" role="menuitem" data-variant="destructive" data-value="Discard"&gt;Discard changes&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/egg-dropdown&gt;
+&lt;/div&gt;</code></pre>
+    </egg-code-block>
+  </div>
+</section>
+
+<section class="docs-block" data-demo>
+  <div class="docs-block-head">
+    <h3>Radio cards</h3>
+    <p>Wrap each option in a <code>&lt;label&gt;</code> so the whole card is selectable via <code>:has(input:checked)</code>.</p>
+  </div>
+  <div class="docs-demo-tabs" role="tablist">
+    <button type="button" data-demo-tab="preview" aria-selected="true">Preview</button>
+    <button type="button" data-demo-tab="code" aria-selected="false">Code</button>
+  </div>
+  <div class="docs-demo-stage">
+    <fieldset data-plain>
+      <legend>Billing cycle</legend>
+      <div class="docs-radio-grid">
+        <label class="docs-radio-card">
+          <input type="radio" name="rc-plan">
+          <strong>Monthly</strong>
+          <small>$12 / mo</small>
+        </label>
+        <label class="docs-radio-card">
+          <input type="radio" name="rc-plan" checked>
+          <strong>Yearly</strong>
+          <small>$96 / yr · save 33%</small>
+        </label>
+        <label class="docs-radio-card">
+          <input type="radio" name="rc-plan">
+          <strong>Lifetime</strong>
+          <small>$299 once</small>
+        </label>
+      </div>
+    </fieldset>
+  </div>
+  <div class="docs-code-wrap" hidden>
+    <egg-code-block filename="radio-cards.html" lang="html">
+      <pre><code data-lang="html">&lt;fieldset data-plain&gt;
+  &lt;legend&gt;Billing cycle&lt;/legend&gt;
+  &lt;div class="docs-radio-grid"&gt;
+    &lt;label class="docs-radio-card"&gt;
+      &lt;input type="radio" name="rc-plan"&gt;
+      &lt;strong&gt;Monthly&lt;/strong&gt;
+      &lt;small&gt;$12 / mo&lt;/small&gt;
+    &lt;/label&gt;
+    &lt;label class="docs-radio-card"&gt;
+      &lt;input type="radio" name="rc-plan" checked&gt;
+      &lt;strong&gt;Yearly&lt;/strong&gt;
+      &lt;small&gt;$96 / yr · save 33%&lt;/small&gt;
+    &lt;/label&gt;
+    &lt;label class="docs-radio-card"&gt;
+      &lt;input type="radio" name="rc-plan"&gt;
+      &lt;strong&gt;Lifetime&lt;/strong&gt;
+      &lt;small&gt;$299 once&lt;/small&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</code></pre>
+    </egg-code-block>
+  </div>
+</section>
+
+<section class="docs-block" data-demo>
+  <div class="docs-block-head">
+    <h3>Stats cards</h3>
+    <p>Compose KPI metrics with compact cards, badges, and native <code>&lt;progress&gt;</code> bars.</p>
+  </div>
+  <div class="docs-demo-tabs" role="tablist">
+    <button type="button" data-demo-tab="preview" aria-selected="true">Preview</button>
+    <button type="button" data-demo-tab="code" aria-selected="false">Code</button>
+  </div>
+  <div class="docs-demo-stage">
+    <div data-grid style="--col-min: 12rem;">
+      <article data-size="sm">
+        <div data-row style="justify-content: space-between;"><small>Revenue</small><mark data-badge data-variant="success">+12%</mark></div>
+        <p class="docs-metric">$42,200</p>
+        <progress value="74" max="100" aria-label="Revenue target"></progress>
+      </article>
+      <article data-size="sm">
+        <div data-row style="justify-content: space-between;"><small>Completion</small><mark data-badge data-variant="warning">2%</mark></div>
+        <p class="docs-metric">4.6%</p>
+        <progress value="46" max="100" aria-label="Completion rate"></progress>
+      </article>
+      <article data-size="sm">
+        <div data-row style="justify-content: space-between;"><small>Tickets</small><mark data-badge="secondary">14</mark></div>
+        <p class="docs-metric">14</p>
+        <progress value="22" max="100" aria-label="Queue load"></progress>
+      </article>
+    </div>
+  </div>
+  <div class="docs-code-wrap" hidden>
+    <egg-code-block filename="stats-cards.html" lang="html">
+      <pre><code data-lang="html">&lt;div data-grid style="--col-min: 12rem;"&gt;
+  &lt;article data-size="sm"&gt;
+    &lt;div data-row style="justify-content: space-between;"&gt;
+      &lt;small&gt;Revenue&lt;/small&gt;
+      &lt;mark data-badge data-variant="success"&gt;+12%&lt;/mark&gt;
+    &lt;/div&gt;
+    &lt;p class="docs-metric"&gt;$42,200&lt;/p&gt;
+    &lt;progress value="74" max="100" aria-label="Revenue target"&gt;&lt;/progress&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre>
+    </egg-code-block>
+  </div>
+</section>
+
+<section class="docs-block" data-demo>
+  <div class="docs-block-head">
+    <h3>Copy-to-clipboard button</h3>
+    <p>Swap copy and check icons using the native <code>hidden</code> attribute.</p>
+  </div>
+  <div class="docs-demo-tabs" role="tablist">
+    <button type="button" data-demo-tab="preview" aria-selected="true">Preview</button>
+    <button type="button" data-demo-tab="code" aria-selected="false">Code</button>
+  </div>
+  <div class="docs-demo-stage">
+    <div data-row>
+      <button type="button" data-copy="https://asmatrahman.github.io/egg/" data-variant="outline" data-size="icon" aria-label="Copy URL">
+        <svg data-icon data-icon-copy viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        <svg data-icon data-icon-check hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </button>
+      <code data-muted>https://asmatrahman.github.io/egg/</code>
+    </div>
+  </div>
+  <div class="docs-code-wrap" hidden>
+    <egg-code-block filename="copy-button.html" lang="html">
+      <pre><code data-lang="html">&lt;button type="button" data-copy="https://asmatrahman.github.io/egg/" data-variant="outline" data-size="icon" aria-label="Copy URL"&gt;
+  &lt;svg data-icon data-icon-copy viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"&gt;&lt;rect width="14" height="14" x="8" y="8" rx="2"/&gt;&lt;path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/&gt;&lt;/svg&gt;
+  &lt;svg data-icon data-icon-check hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"&gt;&lt;path d="M20 6 9 17l-5-5"/&gt;&lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+    </egg-code-block>
+  </div>
+</section>
+
+<section class="docs-block" data-demo>
+  <div class="docs-block-head">
+    <h3>Confirm before delete</h3>
+    <p>Native <code>&lt;dialog closedby="none"&gt;</code> opened declaratively with <code>commandfor</code>.</p>
+  </div>
+  <div class="docs-demo-tabs" role="tablist">
+    <button type="button" data-demo-tab="preview" aria-selected="true">Preview</button>
+    <button type="button" data-demo-tab="code" aria-selected="false">Code</button>
+  </div>
+  <div class="docs-demo-stage">
+    <div data-row>
+      <button type="button" data-variant="destructive" command="show-modal" commandfor="alert-dialog">Delete project</button>
+      <a href="{{ get_url(path='egg.min.css') }}" title="Download egg.min.css" download data-button data-variant="outline">Download egg.min.css</a>
+    </div>
+  </div>
+  <div class="docs-code-wrap" hidden>
+    <egg-code-block filename="confirm-dialog.html" lang="html">
+      <pre><code data-lang="html">&lt;button type="button" data-variant="destructive" command="show-modal" commandfor="alert-dialog"&gt;Delete project&lt;/button&gt;
+
+&lt;dialog id="alert-dialog" closedby="none" aria-labelledby="alert-dialog-title"&gt;
+  &lt;header&gt;
+    &lt;h2 id="alert-dialog-title"&gt;Are you sure?&lt;/h2&gt;
+    &lt;p&gt;This cannot be undone.&lt;/p&gt;
+  &lt;/header&gt;
+  &lt;footer&gt;
+    &lt;button type="button" data-variant="outline" command="close" commandfor="alert-dialog"&gt;Cancel&lt;/button&gt;
+    &lt;button type="button" data-variant="destructive"&gt;Delete project&lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;</code></pre>
+    </egg-code-block>
+  </div>
+</section>
+{% endblock content %}
+
+{% block dialogs %}
+<dialog id="alert-dialog" closedby="none" aria-labelledby="alert-dialog-title">
+  <header>
+    <h2 id="alert-dialog-title">Are you sure?</h2>
+    <p>This cannot be undone. Clicking outside will not close this dialog.</p>
+  </header>
+  <footer>
+    <button type="button" data-variant="outline" command="close" commandfor="alert-dialog">Cancel</button>
+    <button type="button" id="confirm-delete" data-variant="destructive">Delete project</button>
+  </footer>
+</dialog>
+{% endblock dialogs %}

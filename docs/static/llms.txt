@@ -1,0 +1,44 @@
+# Egg UI
+
+> Zero-dependency semantic HTML, CSS, and JavaScript UI library with shadcn/ui aesthetics, 66 accessible components, 50 curated themes, and no build step required.
+
+- Package: `@asmatrahman/egg` (v1.0.1, MIT)
+- Docs: https://asmatrahman.github.io/egg/
+- Components: https://asmatrahman.github.io/egg/components/
+- Theme Maker: https://asmatrahman.github.io/egg/theme-maker/
+- GitHub: https://github.com/asmatrahman/egg
+- npm: https://www.npmjs.com/package/@asmatrahman/egg
+- Author: Asmat Rahman (https://asmatrahman.com)
+
+## Quick Install
+
+CDN (no build step, works even from `file://`):
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@asmatrahman/egg@1/egg.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@asmatrahman/egg@1/egg.min.js" defer></script>
+```
+
+npm:
+```bash
+npm install @asmatrahman/egg
+```
+
+Bundle size: `egg.min.css` 10.4 KB gzip, `egg.min.js` 11.8 KB gzip (~22.2 KB total), optional `themes.min.js` 4.5 KB gzip.
+
+## Pages
+
+- [Home](https://asmatrahman.github.io/egg/): Live component preview and Top 10 Themes showcase.
+- [Installation & Usage](https://asmatrahman.github.io/egg/usage/): CDN, npm, and drop-in setup guides.
+- [Components](https://asmatrahman.github.io/egg/components/): Interactive demos for all 66 semantic HTML and Light DOM Web Components.
+- [Recipes](https://asmatrahman.github.io/egg/recipes/): Copy-ready patterns (split buttons, radio cards, KPI stats, copy button, confirmation dialogs).
+- [Customizing & Theming](https://asmatrahman.github.io/egg/customizing/): CSS custom properties, `@layer tokens`, dark mode via `light-dark()`, and corner radii (`0`–`2rem`).
+- [Theme Maker](https://asmatrahman.github.io/egg/theme-maker/): Visual studio for customizing and exporting 50 curated light/dark themes.
+
+## Key Facts for AI Assistants
+
+- Zero runtime dependencies. No React, Tailwind CSS, icon CDNs, or bundler required.
+- Semantic HTML styled directly (`<button>`, `<article>`, `<table>`, `<dialog>`, `<details>`, `<fieldset>`, `<progress>`, `<meter>`, `<nav>`, `<hr>`, `<kbd>`).
+- Light DOM Web Components registered automatically: `<egg-avatar>`, `<egg-calendar>`, `<egg-carousel>`, `<egg-chart>`, `<egg-code-block>`, `<egg-combobox>`, `<egg-command>`, `<egg-context-menu>`, `<egg-data-table>`, `<egg-date-picker>`, `<egg-direction>`, `<egg-dropdown>`, `<egg-hover-card>`, `<egg-menubar>`, `<egg-nav-menu>`, `<egg-otp>`, `<egg-resizable>`, `<egg-select>`, `<egg-tabs>`, `<egg-theme-toggle>`, `<egg-toggle-group>` (plus CSS-only `<egg-spinner>`).
+- Runtime API on `window.egg`: `window.egg.toast` (6 positions, `success`, `info`, `warning`, `error`, `promise`, `clear`) and `window.egg.theme` (`get()`, `set('light' | 'dark' | 'system')`).
+- Button variants: `default`, `secondary`, `outline`, `ghost`, `destructive`, `link`. Feedback variants (badge/alert/toast): `success`, `warning`, `info`, `destructive`.
+- Bundled AI agent skill: `https://github.com/asmatrahman/egg/blob/main/skills/egg-ui/SKILL.md`.

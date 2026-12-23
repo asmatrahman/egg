@@ -1,0 +1,475 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+          <section class="docs-hero">
+            <div class="docs-hero-mark" aria-label="Egg UI">
+              <svg
+                class="egg-mark"
+                width="56"
+                height="56"
+                viewBox="0 0 120 120"
+                aria-hidden="true"
+              >
+                <g transform="translate(-10, 1)">
+                  <path
+                    class="egg-mark-shell"
+                    d="M70 12C49 12 34 39 34 66c0 23 15 40 36 40s36-17 36-40C106 39 91 12 70 12Z"
+                  />
+                  <path
+                    class="egg-mark-rim"
+                    d="M70 17C53 17 40 42 40 66c0 20 12 35 30 35"
+                    fill="none"
+                    stroke-width="2"
+                  />
+                  <circle
+                    cx="70"
+                    cy="69"
+                    r="25"
+                    fill="none"
+                    stroke="#FF9500"
+                    stroke-width="1.6"
+                    stroke-dasharray="2 3"
+                    opacity=".6"
+                  />
+                  <circle cx="70" cy="69" r="19" fill="#FF9500" opacity=".24" />
+                  <circle cx="70" cy="69" r="17" fill="#FF9500" />
+                  <ellipse
+                    cx="64"
+                    cy="62"
+                    rx="4"
+                    ry="5"
+                    fill="#FFFFFF"
+                    opacity=".75"
+                  />
+                  <circle cx="61" cy="58" r="1.8" fill="#FFFFFF" />
+                </g>
+              </svg>
+              <span>egg<span style="color: #ff9500">ui</span></span>
+            </div>
+            <h1>Zero-dependency UI library</h1>
+            <p>
+              Semantic HTML, crisp shadcn-style tokens, and just ~22 KB gzipped
+              of plain CSS and vanilla JavaScript. No bundler. No classes to
+              memorize.
+            </p>
+            <div data-row>
+              <a href="{{ get_url(path='components/') }}" title="Browse all 66 Egg UI components" data-button>Browse components</a>
+              <a href="{{ get_url(path='usage/') }}" title="Get started with Egg UI" data-button data-variant="outline"
+                >Get started</a
+              >
+            </div>
+          </section>
+
+          <!-- 3-column live interactive bento showcase -->
+          <section class="docs-bento" aria-label="Live component showcase">
+            <!-- Column 1 -->
+            <div class="docs-bento-col">
+              <article>
+                <header>
+                  <h3>Sign up</h3>
+                  <p>Start in seconds. Stop anytime.</p>
+                </header>
+                <form
+                  data-field-group
+                  style="gap: var(--space-3)"
+                  onsubmit="
+                    event.preventDefault();
+                    window.egg.toast.success('Account created', {
+                      description: 'Welcome to egg UI.',
+                    });
+                  "
+                >
+                  <div data-field>
+                    <label for="h-name">Full name</label>
+                    <input id="h-name" type="text" placeholder="Your name" />
+                  </div>
+                  <div data-field>
+                    <label for="h-email">Work email</label>
+                    <input
+                      id="h-email"
+                      type="email"
+                      placeholder="you@company.com"
+                    />
+                  </div>
+                  <div data-field>
+                    <label for="h-pass">Password</label>
+                    <input id="h-pass" type="password" placeholder="••••••••" />
+                    <small>8 or more characters, with a number.</small>
+                  </div>
+                  <label
+                    style="
+                      font-weight: var(--font-normal);
+                      font-size: var(--text-xs);
+                    "
+                  >
+                    <input type="checkbox" checked /> I accept the Terms
+                  </label>
+                  <button type="submit" style="width: 100%">
+                    Create account
+                  </button>
+                </form>
+              </article>
+
+              <article data-size="sm" class="docs-card-tight">
+                <div data-row style="justify-content: space-between">
+                  <h3 style="font-size: var(--text-base); margin: 0">
+                    Storage usage
+                  </h3>
+                  <mark data-badge data-variant="warning">82%</mark>
+                </div>
+                <small
+                  ><strong style="color: var(--foreground)">8.2 GB</strong> of
+                  10 GB used</small
+                >
+                <progress
+                  value="82"
+                  max="100"
+                  aria-label="Storage usage"
+                ></progress>
+                <div>
+                  <div class="docs-kv-row">
+                    <span>Database backups</span><strong>5.1 GB</strong>
+                  </div>
+                  <div class="docs-kv-row">
+                    <span>Uploads</span><strong>2.4 GB</strong>
+                  </div>
+                  <div class="docs-kv-row">
+                    <span>Logs</span><strong>0.7 GB</strong>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Column 2 -->
+            <div class="docs-bento-col">
+              <article>
+                <header>
+                  <h3>Notifications</h3>
+                  <p>You can change these later.</p>
+                </header>
+                <div>
+                  <div class="docs-switch-row">
+                    <div>
+                      <strong>Replies</strong>
+                      <small>When someone comments on a thread.</small>
+                    </div>
+                    <input
+                      type="checkbox"
+                      role="switch"
+                      checked
+                      aria-label="Replies"
+                    />
+                  </div>
+                  <div class="docs-switch-row">
+                    <div>
+                      <strong>Deploy failures</strong>
+                      <small>Alert immediately, weekends included.</small>
+                    </div>
+                    <input
+                      type="checkbox"
+                      role="switch"
+                      aria-label="Deploy failures"
+                    />
+                  </div>
+                  <div class="docs-switch-row">
+                    <div>
+                      <strong>Invoices ready</strong>
+                      <small>Sent on the 1st of every month.</small>
+                    </div>
+                    <input
+                      type="checkbox"
+                      role="switch"
+                      checked
+                      aria-label="Invoices ready"
+                    />
+                  </div>
+                </div>
+              </article>
+
+              <article data-size="sm">
+                <egg-tabs>
+                  <div
+                    role="tablist"
+                    aria-label="Account preview"
+                    style="align-self: stretch"
+                  >
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected="true"
+                      style="flex: 1"
+                    >
+                      Profile
+                    </button>
+                    <button type="button" role="tab" style="flex: 1">
+                      Security
+                    </button>
+                  </div>
+                  <div role="tabpanel" data-stack style="--gap: var(--space-3)">
+                    <div data-field>
+                      <label for="h-user">Username</label>
+                      <input id="h-user" type="text" value="yolker" />
+                    </div>
+                    <div>
+                      <button
+                        type="button"
+                        data-size="sm"
+                        onclick="window.egg.toast.success('Profile saved')"
+                      >
+                        Save changes
+                      </button>
+                    </div>
+                  </div>
+                  <div role="tabpanel" data-stack style="--gap: var(--space-3)">
+                    <div data-field>
+                      <label for="h-2fa">Two-factor key</label>
+                      <input id="h-2fa" type="password" value="••••••••••" />
+                    </div>
+                    <div>
+                      <button
+                        type="button"
+                        data-size="sm"
+                        onclick="window.egg.toast.success('Security updated')"
+                      >
+                        Update key
+                      </button>
+                    </div>
+                  </div>
+                </egg-tabs>
+              </article>
+
+              <article
+                data-size="sm"
+                style="gap: 0; padding-block: var(--space-1)"
+              >
+                <details name="hero-faq">
+                  <summary>Do I need npm or a bundler?</summary>
+                  <p>
+                    No. Drop <code>egg.css</code> and <code>egg.js</code> into
+                    any HTML page.
+                  </p>
+                </details>
+                <details name="hero-faq" style="border-bottom: 0">
+                  <summary>What if JavaScript is off?</summary>
+                  <p>
+                    Buttons, cards, forms, tables, alerts, and accordions keep
+                    working cleanly.
+                  </p>
+                </details>
+              </article>
+            </div>
+
+            <!-- Column 3 -->
+            <div class="docs-bento-col">
+              <article>
+                <div data-row style="justify-content: space-between">
+                  <div>
+                    <h3 style="font-size: var(--text-base); margin: 0">
+                      Members
+                      <small style="font-weight: var(--font-normal)"
+                        >3 of 5</small
+                      >
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    data-variant="outline"
+                    data-size="sm"
+                    onclick="window.egg.toast('Invite link copied')"
+                  >
+                    Invite
+                  </button>
+                </div>
+                <div data-stack style="--gap: var(--space-3)">
+                  <div data-item style="padding: var(--space-1) 0">
+                    <egg-avatar>AL</egg-avatar>
+                    <div data-item-body>
+                      <strong>Ada Lovelace</strong><small>ada@egg.dev</small>
+                    </div>
+                    <mark data-badge="secondary">Admin</mark>
+                  </div>
+                  <div data-item style="padding: var(--space-1) 0">
+                    <egg-avatar>GH</egg-avatar>
+                    <div data-item-body>
+                      <strong>Grace Hopper</strong><small>grace@egg.dev</small>
+                    </div>
+                    <mark data-badge="outline">Member</mark>
+                  </div>
+                  <div data-item style="padding: var(--space-1) 0">
+                    <egg-avatar
+                      ><img
+                        src="./assets/missing-fallback.png"
+                        alt="Alan Turing"
+                        title="Alan Turing avatar"
+                      />AT</egg-avatar
+                    >
+                    <div data-item-body>
+                      <strong>Alan Turing</strong><small>alan@egg.dev</small>
+                    </div>
+                    <mark data-badge="outline">Billing</mark>
+                  </div>
+                </div>
+              </article>
+
+              <article data-size="sm">
+                <header>
+                  <h3>web-app</h3>
+                  <p>
+                    Last deployed 2 days ago. <code>main</code> has 3 new
+                    commits.
+                  </p>
+                </header>
+                <div data-row>
+                  <button
+                    type="button"
+                    data-size="sm"
+                    onclick="window.egg.toast.success('Deployed to production')"
+                  >
+                    Deploy now
+                  </button>
+                  <button
+                    type="button"
+                    data-variant="outline"
+                    data-size="sm"
+                    onclick="window.egg.toast('Dry run passed')"
+                  >
+                    Dry run
+                  </button>
+                </div>
+              </article>
+
+              <article data-size="sm" class="docs-card-tight">
+                <h3 style="font-size: var(--text-base); margin: 0">Invoices</h3>
+                <div>
+                  <div class="docs-kv-row">
+                    <span data-row style="--gap: var(--space-2)"
+                      >Bandwidth
+                      <mark data-badge data-variant="success">Paid</mark></span
+                    >
+                    <strong>$1,200.00</strong>
+                  </div>
+                  <div class="docs-kv-row">
+                    <span data-row style="--gap: var(--space-2)"
+                      >Compute
+                      <mark data-badge data-variant="warning">Due</mark></span
+                    >
+                    <strong>$340.00</strong>
+                  </div>
+                  <div class="docs-kv-row">
+                    <span data-row style="--gap: var(--space-2)"
+                      >Memory
+                      <mark data-badge data-variant="destructive"
+                        >Failed</mark
+                      ></span
+                    >
+                    <strong>$89.50</strong>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Top 10 Themes showcase -->
+          <section class="docs-top-themes" aria-label="Top 10 themes">
+            <div
+              data-row
+              style="
+                justify-content: space-between;
+                margin-bottom: var(--space-4);
+              "
+            >
+              <div>
+                <h2
+                  style="margin: 0 0 var(--space-1); font-size: var(--text-xl)"
+                >
+                  Top 10 Themes
+                </h2>
+                <p data-muted style="margin: 0; font-size: var(--text-sm)">
+                  Click any theme to preview it live across this page.
+                </p>
+              </div>
+              <div data-row style="--gap: var(--space-2)">
+                <button
+                  type="button"
+                  id="home-theme-reset"
+                  data-variant="ghost"
+                  data-size="sm"
+                >
+                  Reset
+                </button>
+                <a
+                  id="home-theme-customize"
+                  href="{{ get_url(path='theme-maker/') }}"
+                  title="Explore and customize all 50 themes"
+                  data-button
+                  data-variant="outline"
+                  data-size="sm"
+                  >Explore all 50 &rarr;</a
+                >
+              </div>
+            </div>
+            <div id="home-top-themes" class="docs-theme-grid"></div>
+          </section>
+
+          <!-- 6-item value grid -->
+          <section class="docs-features">
+            <div class="docs-feature">
+              <h3>Light as an eggshell</h3>
+              <p>
+                10.4 KB CSS and 11.8 KB JS gzipped. Readable source,
+                zero bloat.
+              </p>
+            </div>
+            <div class="docs-feature">
+              <h3>Zero dependencies</h3>
+              <p>
+                Standalone HTML, CSS, and vanilla ES modules. No npm tree, no
+                CDN polyfills, no lock-in.
+              </p>
+            </div>
+            <div class="docs-feature">
+              <h3>Semantic HTML</h3>
+              <p>
+                <code>&lt;button&gt;</code>, <code>&lt;article&gt;</code>,
+                <code>&lt;dialog&gt;</code>, and
+                <code>&lt;details&gt;</code> are styled directly with clean
+                <code>data-*</code> variants.
+              </p>
+            </div>
+            <div class="docs-feature">
+              <h3>shadcn aesthetics</h3>
+              <p>
+                Crisp hairline borders, neutral zinc tokens, consistent radii,
+                and familiar component composition.
+              </p>
+            </div>
+            <div class="docs-feature">
+              <h3>Restrained motion</h3>
+              <p>
+                <code>scale(0.97)</code> press feedback, ease-out curves under
+                300ms, origin-aware popovers, and reduced-motion respect.
+              </p>
+            </div>
+            <div class="docs-feature">
+              <h3>Built to last</h3>
+              <p>
+                Plain standards-based files you can read in ten minutes and fork
+                or extend forever.
+              </p>
+            </div>
+          </section>
+
+          <section class="docs-prose">
+            <h2 style="border: 0; padding-top: 0; margin-top: 0">Why egg?</h2>
+            <p data-muted>
+              Most UI kits pull in a build pipeline, dozens of packages, and
+              pages of utility classes just to render a clean form or dialog.
+              <strong>egg</strong> borrows the clarity of semantic HTML
+              libraries and pairs it with the visual precision of shadcn/ui,
+              giving you a tiny, calm starting point you can drop straight into
+              any project and keep forever.
+            </p>
+          </section>
+        
+{% endblock content %}

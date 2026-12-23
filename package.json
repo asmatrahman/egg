@@ -1,0 +1,73 @@
+{
+  "name": "@asmatrahman/egg",
+  "version": "1.0.1",
+  "description": "Tiny, zero-dependency, semantic HTML/CSS/JS UI library with a shadcn/ui aesthetic, 66 components, 50 curated themes, and no build setup required.",
+  "license": "MIT",
+  "type": "module",
+  "author": {
+    "name": "Asmat Rahman",
+    "email": "hello@asmatrahman.com",
+    "url": "https://asmatrahman.com"
+  },
+  "homepage": "https://github.com/asmatrahman/egg#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/asmatrahman/egg.git"
+  },
+  "bugs": {
+    "url": "https://github.com/asmatrahman/egg/issues",
+    "email": "hello@asmatrahman.com"
+  },
+  "keywords": [
+    "ui",
+    "css",
+    "html",
+    "semantic-html",
+    "zero-dependency",
+    "no-build",
+    "web-components",
+    "shadcn",
+    "design-system",
+    "components",
+    "dark-mode",
+    "themes",
+    "toast"
+  ],
+  "main": "./egg.min.js",
+  "style": "./egg.min.css",
+  "unpkg": "./egg.min.js",
+  "jsdelivr": "./egg.min.js",
+  "exports": {
+    ".": "./egg.min.js",
+    "./egg.min.css": "./egg.min.css",
+    "./egg.min.js": "./egg.min.js",
+    "./themes": "./themes.min.js",
+    "./themes.min.js": "./themes.min.js",
+    "./css/*": "./css/*",
+    "./js/*": "./js/*",
+    "./skills/*": "./skills/*"
+  },
+  "files": [
+    "egg.min.css",
+    "egg.min.js",
+    "themes.min.js",
+    "css",
+    "js",
+    "skills"
+  ],
+  "sideEffects": [
+    "*.css",
+    "./egg.js",
+    "./egg.min.js",
+    "./src/js/*.js",
+    "./js/*.js"
+  ],
+  "scripts": {
+    "check": "node -e \"const fs=require('fs'),cp=require('child_process');const files=['egg.js','themes.js','docs/static/docs.js','docs/static/theme-maker.js',...fs.readdirSync('src/js').filter(f=>f.endsWith('.js')).map(f=>'src/js/'+f)];for(const f of files)cp.execFileSync('node',['--check',f],{stdio:'inherit'});console.log('Checked '+files.length+' JS files.');\"",
+    "dev": "zola --root docs serve",
+    "prepublishOnly": "node -e \"throw new Error('Publish from dist/pkg via make publish (or push a semver git tag).');\""
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

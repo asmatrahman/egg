@@ -1,0 +1,789 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+      <h1 class="docs-page-title">Components</h1>
+      <p class="docs-page-lead">Every semantic tag and lightweight custom element in <code>egg</code>, live and copy-ready.</p>
+
+      <!-- Typography -->
+      <section id="cmp-typography" class="docs-block" data-demo>
+        <div class="docs-block-head"><h3>Typography</h3><p>Headings, muted text, inline code, keyboard keys, and blockquotes.</p></div>
+        <div class="docs-demo-stage" data-stack>
+          <div>
+            <h3>Design with calm defaults</h3>
+            <p data-muted>Press <kbd>⌘</kbd> <kbd>K</kbd> or edit <code>--radius</code> in <code>:root</code>.</p>
+          </div>
+          <blockquote>Good defaults matter more than endless configuration.</blockquote>
+        </div>
+      </section>
+
+      <!-- Accordion -->
+      <section id="cmp-accordion" class="docs-block" data-demo>
+        <div class="docs-block-head"><h3>Accordion</h3><p>Pure HTML <code>&lt;details name="faq"&gt;</code> with zero JavaScript.</p></div>
+        <div class="docs-demo-tabs" role="tablist">
+          <button type="button" data-demo-tab="preview" aria-selected="true">Preview</button>
+          <button type="button" data-demo-tab="code" aria-selected="false">Code</button>
+        </div>
+        <div class="docs-demo-stage">
+          <details name="cmp-faq" open><summary>Does egg need a build step?</summary><p>No. Link the two files and open your page.</p></details>
+          <details name="cmp-faq"><summary>Are there any dependencies?</summary><p>Zero packages, zero CDNs, zero frameworks.</p></details>
+        </div>
+        <div class="docs-code-wrap" hidden>
+          <pre><code data-lang="html">&lt;details name="faq" open&gt;
+  &lt;summary&gt;Question&lt;/summary&gt;
+  &lt;p&gt;Answer content.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+          <button type="button" class="docs-copy-icon" data-copy data-variant="ghost" data-size="icon-sm" aria-label="Copy code"><svg data-icon data-icon-copy viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg data-icon data-icon-check hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+        </div>
+      </section>
+
+      <!-- Alert -->
+      <section id="cmp-alert" class="docs-block" data-demo>
+        <div class="docs-block-head"><h3>Alert</h3><p>Semantic <code>[role="alert"]</code> callouts with status variants.</p></div>
+        <div class="docs-demo-stage" data-stack>
+          <div role="alert"><strong>Heads up</strong><p>Override any variable in <code>:root</code> to re-theme.</p></div>
+          <div role="alert" data-variant="success"><strong>Deployment live</strong><p>Zero downtime rollout completed.</p></div>
+          <div role="alert" data-variant="warning"><strong>Storage nearing limit</strong><p>82% of your quota is used.</p></div>
+          <div role="alert" data-variant="destructive"><strong>Payment failed</strong><p>Update your billing method.</p></div>
+        </div>
+      </section>
+
+      <!-- Avatar -->
+      <section id="cmp-avatar" class="docs-block" data-demo>
+        <div class="docs-block-head"><h3>Avatar</h3><p><code>&lt;egg-avatar&gt;</code> automatically falls back to initials if an image fails to load.</p></div>
+        <div class="docs-demo-stage">
+          <div data-row style="--gap: var(--space-5);">
+            <div data-avatar-group>
+              <egg-avatar>AL</egg-avatar>
+              <egg-avatar>GH</egg-avatar>
+              <egg-avatar><img src="broken-image.png" alt="User">JD</egg-avatar>
+              <egg-avatar>+4</egg-avatar>
+            </div>
+            <egg-avatar data-size="sm">SM</egg-avatar>
+            <egg-avatar>MD</egg-avatar>
+            <egg-avatar data-size="lg">LG</egg-avatar>
+          </div>
+        </div>
+      </section>
+
+      <!-- Badge -->
+      <section id="cmp-badge" class="docs-block" data-demo>
+        <div class="docs-block-head"><h3>Badge</h3><p>Compact inline status indicators.</p></div>
+        <div class="docs-demo-stage">
+          <div data-row>
+            <mark data-badge>Default</mark>
+            <mark data-badge="secondary">Secondary</mark>
+            <mark data-badge="outline">Outline</mark>
+            <mark data-badge data-variant="success">Success</mark>
+            <mark data-badge data-variant="warning">Warning</mark>
+            <mark data-badge data-variant="destructive">Error</mark>
+          </div>
+        </div>
+      </section>
+
+      <!-- Button -->
+      <section id="cmp-button" class="docs-block" data-demo>
+        <div class="docs-block-head"><h3>Button</h3><p>Variants, sizes, icons, loading spinner, and attached groups.</p></div>
+        <div class="docs-demo-tabs" role="tablist">
+          <button type="button" data-demo-tab="preview" aria-selected="true">Preview</button>
+          <button type="button" data-demo-tab="code" aria-selected="false">Code</button>
+        </div>
+        <div class="docs-demo-stage" data-stack>
+          <div data-row>
+            <button type="button">Primary</button>
+            <button type="button" data-variant="secondary">Secondary</button>
+            <button type="button" data-variant="outline">Outline</button>
+            <button type="button" data-variant="ghost">Ghost</button>
+            <button type="button" data-variant="destructive">Destructive</button>
+            <button type="button" data-variant="link">Link</button>
+          </div>
+          <div data-row>
+            <button type="button" data-size="sm">Small</button>
+            <button type="button">Default</button>
+            <button type="button" data-size="lg">Large</button>
+            <button type="button" data-variant="outline" data-size="icon" aria-label="Add"><svg data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button type="button" disabled><egg-spinner aria-hidden="true"></egg-spinner> Saving…</button>
+          </div>
+        </div>
+        <div class="docs-code-wrap" hidden>
+          <pre><code data-lang="html">&lt;button type="button"&gt;Primary&lt;/button&gt;
+&lt;button type="button" data-variant="secondary"&gt;Secondary&lt;/button&gt;
+&lt;button type="button" data-variant="outline"&gt;Outline&lt;/button&gt;
+&lt;button type="button" data-variant="ghost"&gt;Ghost&lt;/button&gt;
+&lt;button type="button" data-variant="destructive"&gt;Destructive&lt;/button&gt;
+&lt;button type="button" disabled&gt;&lt;egg-spinner&gt;&lt;/egg-spinner&gt; Saving…&lt;/button&gt;</code></pre>
+          <button type="button" class="docs-copy-icon" data-copy data-variant="ghost" data-size="icon-sm" aria-label="Copy code"><svg data-icon data-icon-copy viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg data-icon data-icon-check hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+        </div>
+      </section>
+
+      <!-- Card -->
+      <section id="cmp-card" class="docs-block" data-demo>
+        <div class="docs-block-head"><h3>Card</h3><p>Semantic <code>&lt;article&gt;</code> with <code>&lt;header&gt;</code> and <code>&lt;footer&gt;</code>.</p></div>
+        <div class="docs-demo-stage">
+          <article style="max-width: 24rem;">
+            <header><h3>Create project</h3><p>Deploy your new app in one click.</p></header>
+            <div data-field><label for="c-name">Name</label><input id="c-name" type="text" placeholder="my-app"></div>
+            <footer data-align="between">
+              <button type="button" data-variant="outline" data-size="sm">Cancel</button>
+              <button type="button" data-size="sm">Create</button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Dialog & Sheet -->
+      <section id="cmp-dialog" class="docs-block" data-demo>
+        <div class="docs-block-head"><h3>Dialog &amp; Sheet</h3><p>Native top-layer <code>&lt;dialog&gt;</code> with light-dismiss, Esc close, and 4-edge sheets.</p></div>
+        <div class="docs-demo-stage">
+          <div data-row>
+            <button type="button" command="show-modal" commandfor="demo-dialog">Open Dialog</button>
+            <button type="button" data-variant="destructive" command="show-modal" commandfor="alert-dialog">Alert Dialog</button>
+            <button type="button" data-variant="outline" command="show-modal" commandfor="sheet-right">Right Sheet</button>
+            <button type="button" data-variant="outline" command="show-modal" commandfor="sheet-bottom">Bottom Drawer</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dropdown & Tooltip -->
+      <section id="cmp-dropdown" class="docs-block" data-demo>
+        <div class="docs-block-head"><h3>Dropdown &amp; Tooltip</h3><p>Keyboard-navigable popover menus and skip-delay tooltips.</p></div>
+        <div class="docs-demo-stage">
+          <div data-row>
+            <egg-dropdown id="demo-dropdown">
+              <button type="button" data-variant="outline">Actions <svg data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+              <div role="menu">
+                <div data-menu-label>Workspace</div>
+                <div role="group">
+                  <button type="button" role="menuitem" data-value="Profile">Profile <kbd>⇧⌘P</kbd></button>
+                  <button type="button" role="menuitem" data-value="Settings">Settings <kbd>⌘,</kbd></button>
+                </div>
+                <div role="separator"></div>
+                <button type="button" role="menuitem" data-variant="destructive" data-value="Sign out">Sign out</button>
+              </div>
+            </egg-dropdown>
+            <span data-separator="vertical"></span>
+            <button type="button" data-variant="outline" data-size="icon" data-tooltip="Bold (⌘B)" aria-label="Bold"><strong>B</strong></button>
+            <button type="button" data-variant="outline" data-size="icon" data-tooltip="Italic (⌘I)" aria-label="Italic"><em>I</em></button>
+            <button type="button" data-variant="outline" data-size="icon" data-tooltip="Underline (⌘U)" aria-label="Underline"><u>U</u></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Empty -->
+      <section id="cmp-empty" class="docs-block" data-demo>
+        <div class="docs-block-head"><h3>Empty state</h3><p>Centered placeholder with icon, message, and primary action.</p></div>
+        <div class="docs-demo-stage">
+          <div data-empty>
+            <div data-empty-icon aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h4>No projects yet</h4>
+            <p>Create your first project to see activity here.</p>
+            <button type="button" data-size="sm">Create project</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Form -->
+      <section id="cmp-form" class="docs-block" data-demo>
+        <div class="docs-block-head"><h3>Forms &amp; controls</h3><p>Inputs, validation states, input groups, selects, switches, range slider, and file input.</p></div>
+        <div class="docs-demo-stage">
+          <form onsubmit="event.preventDefault(); window.egg.toast.success('Saved')" data-field-group>
+            <div data-grid style="--col-min: 14rem;">
+              <div data-field><label for="f-n">Display name</label><input id="f-n" type="text" placeholder="Ada Lovelace"></div>
+              <div data-field><label for="f-r">Role</label><select id="f-r"><option>Engineer</option><option>Designer</option><option>Product</option></select></div>
+            </div>
+            <div data-field data-invalid>
+              <label for="f-e">Work email</label>
+              <input id="f-e" type="email" value="not-an-email" aria-invalid="true">
+              <small>Please enter a valid email address.</small>
+            </div>
+            <div data-field>
+              <label for="f-u">Project URL</label>
+              <div data-input-group><span>https://</span><input id="f-u" type="text" placeholder="egg.dev"><button type="button" data-variant="secondary">Check</button></div>
+            </div>
+            <div data-field><label for="f-b">Bio</label><textarea id="f-b" placeholder="A short note..."></textarea></div>
+            <div data-field><label for="f-vol">Volume</label><input id="f-vol" type="range" min="0" max="100" value="65"></div>
+            <div data-field><label for="f-file">Attachment</label><input id="f-file" type="file"></div>
+            <div data-row style="--gap: var(--space-5);">
+              <label><input type="checkbox" role="switch" checked> Notifications</label>
+              <label><input type="checkbox" checked> Release notes</label>
+              <label><input type="radio" name="fp" checked> Free</label>
+              <label><input type="radio" name="fp"> Pro</label>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Nav -->
+      <section id="cmp-nav" class="docs-block" data-demo>
+        <div class="docs-block-head"><h3>Navigation</h3><p>Breadcrumb and pagination using semantic <code>&lt;nav&gt;</code> landmarks.</p></div>
+        <div class="docs-demo-stage" data-stack>
+          <nav aria-label="Breadcrumb"><ol><li><a href="{{ get_url(path='/') }}" title="Egg UI Home">Home</a></li><li><a href="{{ get_url(path='components/') }}" title="All Egg UI components">Components</a></li><li><span aria-current="page">Breadcrumb</span></li></ol></nav>
+          <nav aria-label="Pagination"><ul><li><a href="#cmp-nav">&larr; Prev</a></li><li><a href="#cmp-nav">1</a></li><li><a href="#cmp-nav" aria-current="page">2</a></li><li><a href="#cmp-nav">3</a></li><li><a href="#cmp-nav">Next &rarr;</a></li></ul></nav>
+        </div>
+      </section>
+
+      <!-- Progress & Skeleton -->
+      <section id="cmp-progress" class="docs-block" data-demo>
+        <div class="docs-block-head"><h3>Progress, meter &amp; skeleton</h3><p>Native progress/meter elements plus reduced-motion-safe skeletons.</p></div>
+        <div class="docs-demo-stage" data-stack>
+          <progress value="68" max="100" aria-label="Progress"></progress>
+          <meter value="0.72" min="0" max="1" low="0.3" high="0.8" optimum="0.9" aria-label="Meter"></meter>
+          <div data-row>
+            <span data-skeleton="circle" style="width: 2.5rem;"></span>
+            <div data-stack style="flex: 1; --gap: var(--space-2);">
+              <span data-skeleton style="width: 45%;"></span>
+              <span data-skeleton style="width: 80%;"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Table -->
+      <section id="cmp-table" class="docs-block" data-demo>
+        <div class="docs-block-head"><h3>Table</h3><p>Left-aligned headers, tabular numbers, status badges, and responsive horizontal scroll.</p></div>
+        <figure data-table>
+          <table>
+            <caption>Recent invoices.</caption>
+            <thead><tr><th>Invoice</th><th>Customer</th><th>Status</th><th data-align="end">Amount</th></tr></thead>
+            <tbody>
+              <tr><td><strong>INV-001</strong></td><td>Acme Corp</td><td><mark data-badge data-variant="success">Paid</mark></td><td data-align="end">$250.00</td></tr>
+              <tr><td><strong>INV-002</strong></td><td>Northwind</td><td><mark data-badge data-variant="warning">Pending</mark></td><td data-align="end">$150.00</td></tr>
+              <tr><td><strong>INV-003</strong></td><td>Globex</td><td><mark data-badge data-variant="destructive">Overdue</mark></td><td data-align="end">$350.00</td></tr>
+            </tbody>
+            <tfoot><tr><td colspan="3">Total</td><td data-align="end">$750.00</td></tr></tfoot>
+          </table>
+        </figure>
+      </section>
+
+      <!-- Tabs & Toggle Group -->
+      <section id="cmp-tabs" class="docs-block" data-demo>
+        <div class="docs-block-head"><h3>Tabs &amp; Toggle Group</h3><p>Roving keyboard focus and concentric border radii.</p></div>
+        <div class="docs-demo-stage" data-stack style="--gap: var(--space-6);">
+          <egg-tabs data-variant="line">
+            <div role="tablist" aria-label="View">
+              <button type="button" role="tab" aria-selected="true">Overview</button>
+              <button type="button" role="tab">Tokens</button>
+              <button type="button" role="tab" disabled>Changelog</button>
+            </div>
+            <div role="tabpanel"><p data-muted>Line variant for dense page headers.</p></div>
+            <div role="tabpanel"><p data-muted>Single token sheet powered by <code>light-dark()</code>.</p></div>
+            <div role="tabpanel"><p data-muted>Disabled.</p></div>
+          </egg-tabs>
+
+          <div data-row style="--gap: var(--space-5);">
+            <div data-row>
+              <egg-toggle-group id="tg-view" aria-label="View mode">
+                <button type="button" data-value="list" aria-pressed="true">List</button>
+                <button type="button" data-value="grid">Grid</button>
+                <button type="button" data-value="board">Board</button>
+              </egg-toggle-group>
+              <small>Selected: <code id="tg-readout">list</code></small>
+            </div>
+            <egg-toggle-group multiple aria-label="Formatting">
+              <button type="button" data-value="bold" aria-pressed="true"><strong>B</strong></button>
+              <button type="button" data-value="italic"><em>I</em></button>
+              <button type="button" data-value="underline"><u>U</u></button>
+            </egg-toggle-group>
+          </div>
+        </div>
+      </section>
+
+      <!-- Toast -->
+      <section id="cmp-toast" class="docs-block" data-demo>
+        <div class="docs-block-head"><h3>Toast</h3><p>Notifications with filled status icons, custom icons, promises, and 6 screen positions via <code>window.egg.toast()</code>.</p></div>
+        <div class="docs-demo-tabs" role="tablist">
+          <button type="button" data-demo-tab="preview" aria-selected="true">Preview</button>
+          <button type="button" data-demo-tab="code" aria-selected="false">Code</button>
+        </div>
+        <div class="docs-demo-stage" data-stack style="--gap: var(--space-5);">
+          <div>
+            <small style="display: block; margin-bottom: var(--space-2);">Examples</small>
+            <div data-row>
+              <button type="button" id="toast-success" data-variant="outline">Success</button>
+              <button type="button" id="toast-error" data-variant="outline">Error</button>
+              <button type="button" id="toast-warning" data-variant="outline">Warning</button>
+              <button type="button" id="toast-default" data-variant="outline">Default + Undo</button>
+              <button type="button" id="toast-icon" data-variant="outline">Custom Icon</button>
+              <button type="button" id="toast-promise" data-variant="outline">Promise</button>
+            </div>
+          </div>
+          <div>
+            <small style="display: block; margin-bottom: var(--space-2);">Position (<code id="toast-pos-readout">bottom-right</code>)</small>
+            <div id="toast-positions" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); max-width: 28rem;">
+              <button type="button" data-toast-pos="top-left" data-variant="outline" data-size="sm">top-left</button>
+              <button type="button" data-toast-pos="top-center" data-variant="outline" data-size="sm">top-center</button>
+              <button type="button" data-toast-pos="top-right" data-variant="outline" data-size="sm">top-right</button>
+              <button type="button" data-toast-pos="bottom-left" data-variant="outline" data-size="sm">bottom-left</button>
+              <button type="button" data-toast-pos="bottom-center" data-variant="outline" data-size="sm">bottom-center</button>
+              <button type="button" data-toast-pos="bottom-right" data-variant="default" data-size="sm">bottom-right</button>
+            </div>
+          </div>
+        </div>
+        <div class="docs-code-wrap" hidden>
+          <pre><code id="toast-code-snippet" data-lang="js">window.egg.toast.setPosition('bottom-right');
+window.egg.toast.success('Changes saved');
+window.egg.toast('Hello!', { icon: '👏' });
+window.egg.toast.promise(saveTask(), {
+  loading: 'Saving…',
+  success: 'Saved!',
+  error: 'Could not save',
+});</code></pre>
+          <button type="button" class="docs-copy-icon" data-copy data-variant="ghost" data-size="icon-sm" aria-label="Copy code"><svg data-icon data-icon-copy viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg data-icon data-icon-check hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+        </div>
+      </section>
+
+      <!-- Aspect Ratio -->
+      <section id="cmp-aspect-ratio" class="docs-block">
+        <div class="docs-block-head"><h3>Aspect Ratio</h3><p>Lock responsive media frames to <code>16/9</code>, <code>4/3</code>, <code>1/1</code>, or <code>21/9</code>.</p></div>
+        <div class="docs-demo-stage">
+          <div data-grid style="--col-min: 12rem;">
+            <div data-ratio="16/9" style="display: grid; place-items: center; color: var(--muted-foreground); font-size: var(--text-sm);">16 / 9</div>
+            <div data-ratio="4/3" style="display: grid; place-items: center; color: var(--muted-foreground); font-size: var(--text-sm);">4 / 3</div>
+            <div data-ratio="1/1" style="display: grid; place-items: center; color: var(--muted-foreground); font-size: var(--text-sm);">1 / 1</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Attachment -->
+      <section id="cmp-attachment" class="docs-block">
+        <div class="docs-block-head"><h3>Attachment</h3><p>Compact uploaded file chips with icon, name, size, and remove button.</p></div>
+        <div class="docs-demo-stage">
+          <div data-attachment-list>
+            <div data-attachment>
+              <span data-attachment-icon aria-hidden="true">📄</span>
+              <div data-attachment-meta><strong>design-spec.pdf</strong><small>2.4 MB</small></div>
+              <button type="button" data-variant="ghost" data-size="icon-sm" aria-label="Remove attachment" onclick="this.parentElement.remove()">×</button>
+            </div>
+            <div data-attachment>
+              <span data-attachment-icon aria-hidden="true">🖼</span>
+              <div data-attachment-meta><strong>hero-preview.png</strong><small>640 KB</small></div>
+              <button type="button" data-variant="ghost" data-size="icon-sm" aria-label="Remove attachment" onclick="this.parentElement.remove()">×</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Calendar & Date Picker -->
+      <section id="cmp-calendar" class="docs-block">
+        <div class="docs-block-head"><h3>Calendar &amp; Date Picker</h3><p>Month navigation, today outline, and popover date picker.</p></div>
+        <div class="docs-demo-stage" data-row style="align-items: flex-start; --gap: var(--space-6);">
+          <egg-calendar id="demo-cal"></egg-calendar>
+          <egg-date-picker>
+            <button type="button" data-variant="outline"><span data-value-label>Pick a date</span> <svg data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button>
+            <div popover></div>
+          </egg-date-picker>
+        </div>
+      </section>
+
+      <!-- Carousel -->
+      <section id="cmp-carousel" class="docs-block">
+        <div class="docs-block-head"><h3>Carousel</h3><p>CSS scroll-snap track with prev/next buttons and pagination dots.</p></div>
+        <div class="docs-demo-stage">
+          <egg-carousel style="max-width: 28rem;">
+            <div data-carousel-track>
+              <article data-size="sm" style="text-align: center; padding-block: 3rem;"><strong style="font-size: var(--text-xl);">Slide 1</strong><p data-muted>Zero JS physics. Pure scroll-snap.</p></article>
+              <article data-size="sm" style="text-align: center; padding-block: 3rem;"><strong style="font-size: var(--text-xl);">Slide 2</strong><p data-muted>Swipe naturally on touch screens.</p></article>
+              <article data-size="sm" style="text-align: center; padding-block: 3rem;"><strong style="font-size: var(--text-xl);">Slide 3</strong><p data-muted>Synced dots &amp; arrow buttons.</p></article>
+            </div>
+          </egg-carousel>
+        </div>
+      </section>
+
+      <!-- Chart -->
+      <section id="cmp-chart" class="docs-block">
+        <div class="docs-block-head"><h3>Chart</h3><p>Reusable zero-dependency SVG <code>&lt;egg-chart&gt;</code> supporting <code>area</code>, <code>bar</code>, and <code>line</code>.</p></div>
+        <div class="docs-demo-stage" data-stack style="--gap: var(--space-5);">
+          <egg-chart type="area" values="24,52,38,74,60,88,66" labels="Mon,Tue,Wed,Thu,Fri,Sat,Sun" style="--chart-height: 10rem;"></egg-chart>
+          <egg-chart type="bar" values="40,68,52,90,72,48,84" labels="Mon,Tue,Wed,Thu,Fri,Sat,Sun" style="--chart-height: 9rem;"></egg-chart>
+        </div>
+      </section>
+
+      <!-- Chat: Bubble, Message, Message Scroller -->
+      <section id="cmp-chat" class="docs-block">
+        <div class="docs-block-head"><h3>Bubble, Message &amp; Message Scroller</h3><p>Composable chat primitives for assistant and messaging UIs.</p></div>
+        <div class="docs-demo-stage">
+          <div data-message-scroller>
+            <div data-bubble="system">Today</div>
+            <div data-message>
+              <egg-avatar data-size="sm">AI</egg-avatar>
+              <div data-message-body>
+                <div data-message-head><strong>Assistant</strong><time>9:41 AM</time></div>
+                <div data-bubble>Hey! What are we building with egg today?</div>
+              </div>
+            </div>
+            <div data-message="user">
+              <egg-avatar data-size="sm">ME</egg-avatar>
+              <div data-message-body>
+                <div data-message-head><time>9:42 AM</time><strong>You</strong></div>
+                <div data-bubble="user">A tiny zero-dependency UI library with zero build setup.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Code Block -->
+      <section id="cmp-code-block" class="docs-block">
+        <div class="docs-block-head"><h3>Code Block</h3><p><code>&lt;egg-code-block filename="app.js"&gt;</code> adds a header and built-in Copy button.</p></div>
+        <div class="docs-demo-stage">
+          <egg-code-block filename="app.js" lang="js">
+            <pre><code data-lang="js">import { toast } from '@asmatrahman/egg';
+
+toast.success('Copied from egg-code-block!');</code></pre>
+          </egg-code-block>
+        </div>
+      </section>
+
+      <!-- Select & Combobox -->
+      <section id="cmp-combobox" class="docs-block">
+        <div class="docs-block-head"><h3>Custom Select &amp; Combobox</h3><p>Popover listbox select and searchable combobox with arrow-key navigation.</p></div>
+        <div class="docs-demo-stage" data-row>
+          <egg-select name="framework">
+            <button type="button" data-variant="outline"><span data-value-label>Choose framework…</span> <svg data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div role="listbox">
+              <div role="option" data-value="vanilla">Vanilla HTML</div>
+              <div role="option" data-value="htmx">HTMX</div>
+              <div role="option" data-value="rails">Rails / Hotwire</div>
+              <div role="option" data-value="go">Go Templates</div>
+            </div>
+          </egg-select>
+
+          <egg-combobox name="city">
+            <button type="button" data-variant="outline"><span data-value-label>Search city…</span> <svg data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div role="listbox">
+              <input type="search" placeholder="Filter cities…" style="margin-bottom: 4px; min-height: 2rem;">
+              <div role="option" data-value="nyc">New York</div>
+              <div role="option" data-value="ldn">London</div>
+              <div role="option" data-value="tok">Tokyo</div>
+              <div role="option" data-value="ber">Berlin</div>
+              <div role="option" data-value="sfo">San Francisco</div>
+            </div>
+          </egg-combobox>
+        </div>
+      </section>
+
+      <!-- Command Palette -->
+      <section id="cmp-command" class="docs-block">
+        <div class="docs-block-head"><h3>Command Palette</h3><p>Instant open (zero animation) via button or <kbd>⌘</kbd> <kbd>K</kbd> / <kbd>Ctrl</kbd> <kbd>K</kbd>.</p></div>
+        <div class="docs-demo-stage">
+          <button type="button" data-variant="outline" command="show-modal" commandfor="egg-cmd-dialog">Open Command Palette <kbd>⌘K</kbd></button>
+        </div>
+      </section>
+
+      <!-- Context Menu -->
+      <section id="cmp-context-menu" class="docs-block">
+        <div class="docs-block-head"><h3>Context Menu</h3><p>Right-click inside the dashed area to open a cursor-positioned menu.</p></div>
+        <div class="docs-demo-stage">
+          <egg-context-menu>
+            <div style="border: 1px dashed var(--border); border-radius: var(--radius-lg); padding: var(--space-8); text-align: center; font-size: var(--text-sm); color: var(--muted-foreground);">
+              Right-click here
+            </div>
+            <div role="menu">
+              <button type="button" role="menuitem" data-value="Back">Back</button>
+              <button type="button" role="menuitem" data-value="Reload">Reload</button>
+              <div role="separator"></div>
+              <button type="button" role="menuitem" data-variant="destructive" data-value="Delete">Delete</button>
+            </div>
+          </egg-context-menu>
+        </div>
+      </section>
+
+      <!-- Data Table -->
+      <section id="cmp-data-table" class="docs-block">
+        <div class="docs-block-head"><h3>Data Table</h3><p>Searchable, sortable, selectable, and paginated client-side table.</p></div>
+        <div class="docs-demo-stage">
+          <egg-data-table page-size="3">
+            <div data-dt-bar>
+              <input type="search" data-dt-search placeholder="Filter invoices…" style="max-width: 16rem; min-height: 2rem;">
+            </div>
+            <figure data-table>
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width: 2.5rem;"><input type="checkbox" aria-label="Select all"></th>
+                    <th data-sort>Invoice</th>
+                    <th data-sort>Customer</th>
+                    <th data-sort data-align="end">Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><input type="checkbox" aria-label="Select INV-001"></td><td><strong>INV-001</strong></td><td>Acme Corp</td><td data-align="end">$250</td></tr>
+                  <tr><td><input type="checkbox" aria-label="Select INV-002"></td><td><strong>INV-002</strong></td><td>Northwind</td><td data-align="end">$150</td></tr>
+                  <tr><td><input type="checkbox" aria-label="Select INV-003"></td><td><strong>INV-003</strong></td><td>Globex</td><td data-align="end">$480</td></tr>
+                  <tr><td><input type="checkbox" aria-label="Select INV-004"></td><td><strong>INV-004</strong></td><td>Initech</td><td data-align="end">$95</td></tr>
+                  <tr><td><input type="checkbox" aria-label="Select INV-005"></td><td><strong>INV-005</strong></td><td>Umbrella</td><td data-align="end">$620</td></tr>
+                </tbody>
+              </table>
+            </figure>
+            <div data-dt-foot>
+              <span data-dt-info></span>
+              <div data-row style="--gap: var(--space-1);">
+                <button type="button" data-dt-prev data-variant="outline" data-size="sm">Previous</button>
+                <button type="button" data-dt-next data-variant="outline" data-size="sm">Next</button>
+              </div>
+            </div>
+          </egg-data-table>
+        </div>
+      </section>
+
+      <!-- Direction -->
+      <section id="cmp-direction" class="docs-block">
+        <div class="docs-block-head"><h3>Direction (LTR / RTL)</h3><p>All <code>egg</code> spacing uses logical properties, so RTL flips cleanly.</p></div>
+        <div class="docs-demo-stage" data-stack>
+          <egg-direction target="#rtl-sample"></egg-direction>
+          <div id="rtl-sample" data-item data-variant="outline" dir="ltr">
+            <egg-avatar data-size="sm">EG</egg-avatar>
+            <div data-item-body><strong>Logical layout</strong><small>Toggle direction above to flip this card.</small></div>
+            <mark data-badge="secondary">Ready</mark>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hover Card -->
+      <section id="cmp-hover-card" class="docs-block">
+        <div class="docs-block-head"><h3>Hover Card</h3><p>Hover or focus the link to reveal a rich preview popover.</p></div>
+        <div class="docs-demo-stage">
+          <egg-hover-card>
+            <a href="#cmp-hover-card" style="font-weight: var(--font-medium);">@egg-ui</a>
+            <div popover>
+              <div data-row style="align-items: flex-start; --gap: var(--space-3);">
+                <egg-avatar>EG</egg-avatar>
+                <div data-stack style="--gap: 2px;">
+                  <strong style="font-size: var(--text-sm);">egg UI</strong>
+                  <small>Tiny, zero-dependency semantic HTML UI library.</small>
+                  <small style="margin-top: 4px;">Joined Dec 2026</small>
+                </div>
+              </div>
+            </div>
+          </egg-hover-card>
+        </div>
+      </section>
+
+      <!-- Item & Marker -->
+      <section id="cmp-item" class="docs-block">
+        <div class="docs-block-head"><h3>Item &amp; Marker</h3><p>Flexible list row primitive and inline status/step markers.</p></div>
+        <div class="docs-demo-stage" data-stack>
+          <div data-item-list style="border: 1px solid var(--border); border-radius: var(--radius-lg);">
+            <div data-item>
+              <span data-marker data-variant="pulse" aria-hidden="true"></span>
+              <div data-item-body><strong>API Gateway</strong><small>All regions operational</small></div>
+              <mark data-badge data-variant="success">Live</mark>
+            </div>
+            <div data-item>
+              <span data-marker>2</span>
+              <div data-item-body><strong>Configure tokens</strong><small>Customize your palette in Theme Maker</small></div>
+              <button type="button" data-variant="outline" data-size="sm">Open</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Menubar & Navigation Menu -->
+      <section id="cmp-menubar" class="docs-block">
+        <div class="docs-block-head"><h3>Menubar &amp; Navigation Menu</h3><p>ArrowLeft/Right roving focus across sibling dropdown triggers.</p></div>
+        <div class="docs-demo-stage" data-stack style="align-items: flex-start;">
+          <egg-menubar>
+            <egg-dropdown>
+              <button type="button">File</button>
+              <div role="menu">
+                <button type="button" role="menuitem">New file <kbd>⌘N</kbd></button>
+                <button type="button" role="menuitem">Open… <kbd>⌘O</kbd></button>
+              </div>
+            </egg-dropdown>
+            <egg-dropdown>
+              <button type="button">Edit</button>
+              <div role="menu">
+                <button type="button" role="menuitem">Undo <kbd>⌘Z</kbd></button>
+                <button type="button" role="menuitem">Redo <kbd>⇧⌘Z</kbd></button>
+              </div>
+            </egg-dropdown>
+            <egg-dropdown>
+              <button type="button">View</button>
+              <div role="menu">
+                <button type="button" role="menuitem">Toggle sidebar</button>
+                <button type="button" role="menuitem">Fullscreen</button>
+              </div>
+            </egg-dropdown>
+          </egg-menubar>
+        </div>
+      </section>
+
+      <!-- Input OTP -->
+      <section id="cmp-otp" class="docs-block">
+        <div class="docs-block-head"><h3>Input OTP</h3><p>Auto-advance, paste full code, backspace navigation, and arrow keys.</p></div>
+        <div class="docs-demo-stage" data-stack>
+          <egg-otp length="6" separator="3" name="otp"></egg-otp>
+          <small>Type digits or paste <code>482913</code>.</small>
+        </div>
+      </section>
+
+      <!-- Questionnaire -->
+      <section id="cmp-questionnaire" class="docs-block">
+        <div class="docs-block-head"><h3>Questionnaire</h3><p>Structured prompt card with selectable radio options and progress.</p></div>
+        <div class="docs-demo-stage">
+          <div data-questionnaire style="max-width: 28rem;">
+            <header>
+              <strong style="font-size: var(--text-base);">How do you ship UI?</strong>
+              <mark data-badge="secondary">1 / 3</mark>
+            </header>
+            <progress value="33" max="100" aria-label="Survey progress"></progress>
+            <fieldset>
+              <label data-questionnaire-option><input type="radio" name="q1" checked> Plain HTML + CSS</label>
+              <label data-questionnaire-option><input type="radio" name="q1"> Server templates (Go / Rails / Django)</label>
+              <label data-questionnaire-option><input type="radio" name="q1"> Static site generator</label>
+            </fieldset>
+            <div data-row style="justify-content: flex-end;">
+              <button type="button" data-size="sm" onclick="window.egg.toast.success('Answer saved')">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Resizable -->
+      <section id="cmp-resizable" class="docs-block">
+        <div class="docs-block-head"><h3>Resizable</h3><p>Drag the divider (or focus and use Left/Right arrows) to resize panes.</p></div>
+        <div class="docs-demo-stage">
+          <egg-resizable split="40">
+            <div data-pane><strong>Sidebar</strong><p data-muted style="font-size: var(--text-xs);">Drag the handle →</p></div>
+            <div data-pane><strong>Content</strong><p data-muted style="font-size: var(--text-xs);">Scales smoothly with pointer capture.</p></div>
+          </egg-resizable>
+        </div>
+      </section>
+
+      <!-- Scroll Area -->
+      <section id="cmp-scroll-area" class="docs-block">
+        <div class="docs-block-head"><h3>Scroll Area</h3><p>Subtle custom thin scrollbars across WebKit and Firefox.</p></div>
+        <div class="docs-demo-stage">
+          <div data-scroll-area style="height: 9rem; max-width: 18rem;">
+            <div data-stack style="--gap: var(--space-2); font-size: var(--text-sm);">
+              <div>v1.6.0, Theme Maker</div><hr style="margin: 0;">
+              <div>v1.5.0, Toast positions</div><hr style="margin: 0;">
+              <div>v1.4.0, Extended components</div><hr style="margin: 0;">
+              <div>v1.3.0, Data Table &amp; Chart</div><hr style="margin: 0;">
+              <div>v1.2.0, Command &amp; Combobox</div><hr style="margin: 0;">
+              <div>v1.1.0, Calendar &amp; OTP</div><hr style="margin: 0;">
+              <div>v1.0.0, Initial egg UI</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sidebar -->
+      <section id="cmp-sidebar" class="docs-block">
+        <div class="docs-block-head"><h3>Sidebar</h3><p>Core reusable <code>[data-sidebar]</code> primitive inside <code>egg.css</code>.</p></div>
+        <div class="docs-demo-stage" style="padding: 0; overflow: hidden;">
+          <div style="display: flex; min-height: 15rem;">
+            <aside data-sidebar style="--sidebar-width: 13rem;">
+              <header>Workspace</header>
+              <nav>
+                <a href="#cmp-sidebar" aria-current="page">Overview</a>
+                <a href="#cmp-sidebar">Analytics</a>
+                <a href="#cmp-sidebar">Team</a>
+              </nav>
+              <div data-sidebar-label>Settings</div>
+              <nav>
+                <a href="#cmp-sidebar">Billing</a>
+                <a href="#cmp-sidebar">Tokens</a>
+              </nav>
+              <footer><small>egg UI v1</small></footer>
+            </aside>
+            <div style="flex: 1; padding: var(--space-5); font-size: var(--text-sm); color: var(--muted-foreground);">Main application content area</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Toggle -->
+      <section id="cmp-toggle" class="docs-block">
+        <div class="docs-block-head"><h3>Toggle</h3><p>Standalone pressable toggle button via <code>data-toggle</code> + <code>aria-pressed</code>.</p></div>
+        <div class="docs-demo-stage">
+          <div data-row>
+            <button type="button" data-toggle aria-pressed="false" aria-label="Bold"><strong>B</strong></button>
+            <button type="button" data-toggle data-variant="outline" aria-pressed="true" aria-label="Pin">Pinned</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trace -->
+      <section id="cmp-trace" class="docs-block">
+        <div class="docs-block-head"><h3>Trace</h3><p>Collapsible timeline for AI tool calls, builds, or workflow runs.</p></div>
+        <div class="docs-demo-stage">
+          <div data-trace>
+            <div data-trace-step data-status="done">
+              <details>
+                <summary><div data-trace-head><span>Read workspace files</span><time>18ms</time></div></summary>
+                <p>Loaded 21 CSS files and 16 JS modules.</p>
+              </details>
+            </div>
+            <div data-trace-step data-status="running">
+              <details open>
+                <summary><div data-trace-head><span>Running syntax checks</span><small>in progress…</small></div></summary>
+                <p>node --check egg.js</p>
+              </details>
+            </div>
+            <div data-trace-step data-status="error">
+              <details>
+                <summary><div data-trace-head><span>Chrome DevTools check</span><time>failed</time></div></summary>
+                <p>Remote debugging port not enabled.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+{% endblock content %}
+
+{% block dialogs %}
+<!-- Overlay demos -->
+  <dialog id="demo-dialog" closedby="any" aria-labelledby="demo-dialog-title">
+    <form method="dialog">
+      <header>
+        <h2 id="demo-dialog-title">Edit profile</h2>
+        <p>Click outside or press Esc to dismiss.</p>
+      </header>
+      <section data-field-group>
+        <div data-field><label for="dlg-name">Name</label><input id="dlg-name" type="text" value="Grace Hopper"></div>
+        <div data-field><label for="dlg-handle">Username</label><input id="dlg-handle" type="text" value="@ghopper"></div>
+      </section>
+      <footer>
+        <button type="button" data-variant="outline" command="close" commandfor="demo-dialog">Cancel</button>
+        <button type="submit" onclick="window.egg.toast.success('Profile updated')">Save changes</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="alert-dialog" closedby="none" aria-labelledby="alert-dialog-title">
+    <header>
+      <h2 id="alert-dialog-title">Are you sure?</h2>
+      <p>This cannot be undone. Clicking outside will not close this dialog.</p>
+    </header>
+    <footer>
+      <button type="button" data-variant="outline" command="close" commandfor="alert-dialog">Cancel</button>
+      <button type="button" id="confirm-delete" data-variant="destructive">Delete project</button>
+    </footer>
+  </dialog>
+
+  <dialog id="sheet-right" data-sheet="right" closedby="any" aria-labelledby="sheet-right-title">
+    <header><h2 id="sheet-right-title">Filters</h2><p>Narrow results without leaving the page.</p></header>
+    <section data-field-group>
+      <div data-field><label for="sh-status">Status</label><select id="sh-status"><option>All</option><option>Active</option><option>Archived</option></select></div>
+      <label><input type="checkbox" checked> Include drafts</label>
+    </section>
+    <footer>
+      <button type="button" data-variant="outline" command="close" commandfor="sheet-right">Close</button>
+      <button type="button" command="close" commandfor="sheet-right" onclick="window.egg.toast('Filters applied')">Apply</button>
+    </footer>
+  </dialog>
+
+  <dialog id="sheet-bottom" data-sheet="bottom" closedby="any" aria-labelledby="sheet-bottom-title">
+    <header><h2 id="sheet-bottom-title">Daily goal</h2><p>Adjust your target activity.</p></header>
+    <section><input type="range" min="100" max="1000" value="450" aria-label="Daily goal"></section>
+    <footer>
+      <button type="button" data-variant="outline" command="close" commandfor="sheet-bottom">Cancel</button>
+      <button type="button" command="close" commandfor="sheet-bottom">Save goal</button>
+    </footer>
+  </dialog>
+
+{% endblock dialogs %}

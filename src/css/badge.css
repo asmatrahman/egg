@@ -1,0 +1,67 @@
+@layer components {
+  [data-badge],
+  mark[data-badge] {
+    --_badge-bg: var(--primary);
+    --_badge-fg: var(--primary-foreground);
+    --_badge-border: transparent;
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 0.15rem 0.55rem;
+    font-size: var(--text-xs);
+    font-weight: var(--font-medium);
+    line-height: 1.35;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    color: var(--_badge-fg);
+    background-color: var(--_badge-bg);
+    border: 1px solid var(--_badge-border);
+    border-radius: var(--radius-full);
+  }
+
+  [data-badge="secondary"],
+  [data-badge][data-variant="secondary"] {
+    --_badge-bg: var(--secondary);
+    --_badge-fg: var(--secondary-foreground);
+  }
+
+  [data-badge="outline"],
+  [data-badge][data-variant="outline"] {
+    --_badge-bg: transparent;
+    --_badge-fg: var(--foreground);
+    --_badge-border: var(--border);
+  }
+
+  [data-badge]:is([data-variant="destructive"], [data-variant="danger"], [data-variant="error"]) {
+    --_badge-bg: color-mix(in srgb, var(--destructive) 12%, transparent);
+    --_badge-fg: var(--destructive);
+    --_badge-border: color-mix(in srgb, var(--destructive) 25%, transparent);
+  }
+
+  [data-badge][data-variant="success"] {
+    --_badge-bg: color-mix(in srgb, var(--success) 12%, transparent);
+    --_badge-fg: var(--success);
+    --_badge-border: color-mix(in srgb, var(--success) 25%, transparent);
+  }
+
+  [data-badge][data-variant="warning"] {
+    --_badge-bg: color-mix(in srgb, var(--warning) 12%, transparent);
+    --_badge-fg: var(--warning);
+    --_badge-border: color-mix(in srgb, var(--warning) 25%, transparent);
+  }
+
+  [data-badge][data-variant="info"] {
+    --_badge-bg: color-mix(in srgb, var(--info) 12%, transparent);
+    --_badge-fg: var(--info);
+    --_badge-border: color-mix(in srgb, var(--info) 25%, transparent);
+  }
+
+  /* Soft highlight for plain <mark> */
+  mark:not([data-badge]) {
+    padding: 0.05em 0.3em;
+    border-radius: var(--radius-sm);
+    background-color: color-mix(in srgb, var(--warning) 22%, transparent);
+    color: var(--foreground);
+  }
+}

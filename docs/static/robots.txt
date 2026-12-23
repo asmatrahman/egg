@@ -1,0 +1,24 @@
+User-agent: *
+Allow: /
+
+# AI search & answer engine crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://asmatrahman.github.io/egg/sitemap.xml
+# LLM-friendly documentation summary: https://asmatrahman.github.io/egg/llms.txt

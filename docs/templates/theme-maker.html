@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ get_url(path='theme-maker.css') }}">
+{% endblock extra_css %}
+
+{% block extra_js %}
+<script type="module">
+  import { initThemeMaker } from "{{ get_url(path='theme-maker.js') }}";
+  initThemeMaker();
+</script>
+{% endblock extra_js %}
+
+{% block mobile_btn %}{% endblock mobile_btn %}
+{% block topbar_right %}<span class="docs-topbar-sep" aria-hidden="true"></span>{% endblock topbar_right %}
+
+{% block layout %}
+<main class="tm-page">
+  <div id="tm-root"></div>
+</main>
+{% endblock layout %}

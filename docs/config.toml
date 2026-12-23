@@ -1,0 +1,19 @@
+base_url = "https://asmatrahman.github.io/egg/"
+title = "Egg UI"
+description = "Zero-dependency semantic HTML, CSS, and JavaScript UI library with shadcn/ui aesthetics, 66 accessible components, 50 themes, and no build step required."
+compile_sass = false
+build_search_index = false
+generate_sitemap = true
+generate_robots_txt = false
+
+[extra]
+home_title = "Egg UI | Zero-Dependency Semantic HTML, CSS and JS UI Library"
+author = "Asmat Rahman"
+author_url = "https://asmatrahman.com"
+github_url = "https://github.com/asmatrahman/egg"
+npm_package = "@asmatrahman/egg"
+npm_url = "https://www.npmjs.com/package/@asmatrahman/egg"
+version = "1.0.1"
+bundle_size = "22.2 KB gzip (minified)"
+twitter = "@asmatrahman_"
+keywords = "egg ui, zero dependency ui library, semantic html css library, shadcn html css, lightweight web components, no build ui kit, css design system, dark mode css, toast notifications"
