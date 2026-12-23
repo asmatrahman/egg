@@ -70,15 +70,17 @@ jobs:
       - name: Install esbuild
         run: npm install -g esbuild@0.25.0
 
-      - name: Build minified dist bundles
-        run: make dist && rm -f dist/*.gz
+      - name: Build minified dist bundles and stage flat npm package
+        run: make dist && make stage
 
       - name: Verify package contents
+        working-directory: dist/pkg
         run: npm pack --dry-run
 
       - name: Publish to npm
         # Requires NPM_TOKEN in GitHub -> Settings -> Secrets and variables -> Actions
         # (with "Bypass 2FA" enabled for granular access tokens).
+        working-directory: dist/pkg
         run: npm publish --access public --provenance
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

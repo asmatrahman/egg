@@ -8,8 +8,8 @@ description = "No bundler, no build step, zero dependencies. Use Egg UI via CDN,
 Include the minified CSS and JS directly in your HTML via **jsDelivr**:
 
 <egg-code-block filename="index.html" lang="html">
-  <pre><code data-lang="html">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@asmatrahman/egg@1/dist/egg.min.css"&gt;
-&lt;script src="https://cdn.jsdelivr.net/npm/@asmatrahman/egg@1/dist/egg.min.js" defer&gt;&lt;/script&gt;</code></pre>
+  <pre><code data-lang="html">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@asmatrahman/egg@1/egg.min.css"&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/@asmatrahman/egg@1/egg.min.js" defer&gt;&lt;/script&gt;</code></pre>
 </egg-code-block>
 
 ## npm
@@ -27,7 +27,7 @@ import '@asmatrahman/egg/egg.min.js';
 import { THEMES, applyThemeTokens } from '@asmatrahman/egg/themes';</code></pre>
 </egg-code-block>
 
-Or import individual modules from `@asmatrahman/egg/src/css` and `@asmatrahman/egg/src/js`.
+Or import individual modules from `@asmatrahman/egg/css/` and `@asmatrahman/egg/js/`.
 
 ## Download
 

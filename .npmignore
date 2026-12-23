@@ -1,4 +1,14 @@
-# Contribute & security reporting live on GitHub
+# Publishing happens from dist/pkg/ (via `make stage` / `make publish`),
+# which mirrors @knadh/oat's flat layout:
+#   css/
+#   js/
+#   skills/
+#   egg.min.css
+#   egg.min.js
+#   themes.min.js
+#   LICENSE
+#   README.md
+#   package.json
 .github
 docs
 .git
@@ -6,3 +16,4 @@ docs
 Makefile
 CHANGELOG.md
 *.log
+*.gz

@@ -37,9 +37,9 @@ Where native HTML stops short, lightweight Light DOM Web Components fill the gap
 
 | Bundle | Minified | Gzip (`-9`) | Notes |
 | --- | ---: | ---: | --- |
-| `dist/egg.min.css` | 60.2 KB | 10.4 KB | Core tokens, layout, and component styles |
-| `dist/egg.min.js` | 45.3 KB | 11.8 KB | Web components, toast API, and enhancements |
-| `dist/themes.min.js` | 11.5 KB | 4.5 KB | Optional 50-theme preset pack |
+| `egg.min.css` | 60.2 KB | 10.4 KB | Core tokens, layout, and component styles |
+| `egg.min.js` | 45.3 KB | 11.8 KB | Web components, toast API, and enhancements |
+| `themes.min.js` | 11.5 KB | 4.5 KB | Optional 50-theme preset pack |
 
 ---
 
@@ -48,17 +48,17 @@ Where native HTML stops short, lightweight Light DOM Web Components fill the gap
 ### CDN
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@asmatrahman/egg@1/dist/egg.min.css">
-<script src="https://cdn.jsdelivr.net/npm/@asmatrahman/egg@1/dist/egg.min.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@asmatrahman/egg@1/egg.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@asmatrahman/egg@1/egg.min.js" defer></script>
 ```
 
 ### Drop-in files
 
-Download `dist/egg.min.css` and `dist/egg.min.js` and reference them directly (works over `http://`, `https://`, and `file://`):
+Download `egg.min.css` and `egg.min.js` and reference them directly (works over `http://`, `https://`, and `file://`):
 
 ```html
-<link rel="stylesheet" href="./dist/egg.min.css">
-<script src="./dist/egg.min.js" defer></script>
+<link rel="stylesheet" href="./egg.min.css">
+<script src="./egg.min.js" defer></script>
 ```
 
 ### npm
@@ -75,7 +75,7 @@ import '@asmatrahman/egg/egg.min.js';
 import { THEMES, applyThemeTokens } from '@asmatrahman/egg/themes';
 ```
 
-To import individual source files without the bundle, use `@asmatrahman/egg/egg.css`, `@asmatrahman/egg/egg.js`, or paths under `@asmatrahman/egg/src/`. Native ES modules require serving over HTTP rather than `file://`.
+Individual source modules are also available under `@asmatrahman/egg/css/` and `@asmatrahman/egg/js/`. Native ES modules require serving over HTTP rather than `file://`.
 
 ---
 
@@ -89,8 +89,8 @@ To import individual source files without the bundle, use `@asmatrahman/egg/egg.
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Egg UI App</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@asmatrahman/egg@1/dist/egg.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/@asmatrahman/egg@1/dist/egg.min.js" defer></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@asmatrahman/egg@1/egg.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@asmatrahman/egg@1/egg.min.js" defer></script>
 </head>
 <body data-container="sm" style="padding-block: 3rem;">
   <article>
@@ -199,30 +199,6 @@ Use the interactive [Theme Maker](https://asmatrahman.github.io/egg/theme-maker/
 An agent instruction file ships at [`skills/egg-ui/SKILL.md`](./skills/egg-ui/SKILL.md) so AI coding tools produce idiomatic Egg UI markup and tokens instead of unrelated framework boilerplate.
 
 ---
-
-## Development
-
-Requirements: Node.js `20+`, `esbuild` (for `make dist`), and [Zola](https://www.getzola.org/) `v0.22+` (for local docs preview).
-
-```bash
-# Syntax-check all source and docs scripts
-npm run check
-
-# Build minified bundles into dist/ and sync them to docs/static/
-make dist
-
-# Run the Zola documentation site locally
-cd docs && zola serve
-```
-
-Releases are published via GitHub Actions on semver tags (`v1.0.0`), or manually with:
-
-```bash
-npm run check && make publish
-```
-
----
-
 ## License
 
 MIT © [Asmat Rahman](https://asmatrahman.com) · [GitHub](https://github.com/asmatrahman) · [LinkedIn](https://www.linkedin.com/in/asmatrahman) · [hello@asmatrahman.com](mailto:hello@asmatrahman.com)

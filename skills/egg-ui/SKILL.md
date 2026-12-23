@@ -13,11 +13,11 @@ Build clean, fast, accessible interfaces using **Egg UI** (`@asmatrahman/egg`) â
 
 ```html
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@asmatrahman/egg@1/dist/egg.min.css">
-<script src="https://cdn.jsdelivr.net/npm/@asmatrahman/egg@1/dist/egg.min.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@asmatrahman/egg@1/egg.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@asmatrahman/egg@1/egg.min.js" defer></script>
 ```
 
-For local single-file usage, replace the URLs with `./dist/egg.min.css` and `./dist/egg.min.js`. The minified JS bundle is an IIFE that attaches `window.egg` (`toast`, `theme`).
+For local single-file usage, replace the URLs with `./egg.min.css` and `./egg.min.js`. The minified JS bundle is an IIFE that attaches `window.egg` (`toast`, `theme`).
 
 ### npm / ESM (requires HTTP server or bundler)
 
@@ -25,9 +25,9 @@ For local single-file usage, replace the URLs with `./dist/egg.min.css` and `./d
 import '@asmatrahman/egg/egg.min.css';
 import '@asmatrahman/egg/egg.min.js';
 
-// Or modular unminified source:
-// import '@asmatrahman/egg/egg.css';
-// import { toast, getTheme, setTheme } from '@asmatrahman/egg';
+// Or individual source modules:
+// import '@asmatrahman/egg/css/00-tokens.css';
+// import { toast } from '@asmatrahman/egg/js/toast.js';
 
 // Optional 50-theme preset pack:
 import { THEMES, THEME_GROUPS, TOP_10_IDS, applyThemeTokens, clearThemeTokens } from '@asmatrahman/egg/themes';

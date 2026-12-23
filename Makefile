@@ -1,6 +1,6 @@
 PKG_MGR := $(shell for c in bun pnpm npm; do command -v $$c >/dev/null 2>&1 && echo $$c && break; done)
 
-.PHONY: dist css js themes check serve size clean publish
+.PHONY: dist css js themes check stage serve size clean publish
 
 CSS_FILES = src/css/00-tokens.css \
             src/css/01-base.css \
@@ -58,6 +58,20 @@ check:
 	done
 	@echo "JS syntax check passed."
 
+stage:
+	@rm -rf dist/pkg
+	@mkdir -p dist/pkg
+	@cp dist/egg.min.css dist/pkg/egg.min.css
+	@cp dist/egg.min.js dist/pkg/egg.min.js
+	@cp dist/themes.min.js dist/pkg/themes.min.js
+	@cp -r src/css dist/pkg/css
+	@cp -r src/js dist/pkg/js
+	@cp -r skills dist/pkg/skills
+	@cp README.md dist/pkg/README.md
+	@cp LICENSE dist/pkg/LICENSE
+	@node -e "const fs=require('fs');const pkg=JSON.parse(fs.readFileSync('package.json','utf8'));delete pkg.scripts;fs.writeFileSync('dist/pkg/package.json',JSON.stringify(pkg,null,2)+'\n');"
+	@echo "Staged npm package in dist/pkg/"
+
 serve:
 	@cd docs && zola serve
 
@@ -78,8 +92,7 @@ size:
 clean:
 	@rm -rf dist
 
-publish: clean dist
+publish: clean dist stage
 	@test -n "$(PKG_MGR)" || { echo "error: (bun, pnpm, npm) not found"; exit 1; }
-	@rm -f dist/*.gz
-	@echo "Publishing @asmatrahman/egg with $(PKG_MGR)"
-	@$(PKG_MGR) publish --access public
+	@echo "Publishing @asmatrahman/egg from dist/pkg with $(PKG_MGR)"
+	@cd dist/pkg && $(PKG_MGR) publish --access public

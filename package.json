@@ -33,46 +33,37 @@
     "themes",
     "toast"
   ],
-  "main": "./dist/egg.min.js",
-  "module": "./egg.js",
-  "style": "./dist/egg.min.css",
-  "unpkg": "./dist/egg.min.js",
-  "jsdelivr": "./dist/egg.min.js",
+  "main": "./egg.min.js",
+  "style": "./egg.min.css",
+  "unpkg": "./egg.min.js",
+  "jsdelivr": "./egg.min.js",
   "exports": {
-    ".": {
-      "import": "./egg.js",
-      "default": "./dist/egg.min.js"
-    },
-    "./egg.css": "./egg.css",
-    "./egg.min.css": "./dist/egg.min.css",
-    "./egg.js": "./egg.js",
-    "./egg.min.js": "./dist/egg.min.js",
-    "./themes": "./themes.js",
-    "./themes.js": "./themes.js",
-    "./themes.min.js": "./dist/themes.min.js",
-    "./dist/*": "./dist/*",
-    "./src/*": "./src/*",
+    ".": "./egg.min.js",
+    "./egg.min.css": "./egg.min.css",
+    "./egg.min.js": "./egg.min.js",
+    "./themes": "./themes.min.js",
+    "./themes.min.js": "./themes.min.js",
+    "./css/*": "./css/*",
+    "./js/*": "./js/*",
     "./skills/*": "./skills/*"
   },
   "files": [
-    "dist",
-    "egg.css",
-    "egg.js",
-    "themes.js",
-    "src",
-    "skills",
-    "README.md",
-    "LICENSE"
+    "egg.min.css",
+    "egg.min.js",
+    "themes.min.js",
+    "css",
+    "js",
+    "skills"
   ],
   "sideEffects": [
     "*.css",
-    "./egg.js",
-    "./src/js/*.js"
+    "./egg.min.js",
+    "./js/*.js"
   ],
   "scripts": {
     "check": "node -e \"const fs=require('fs'),cp=require('child_process');const files=['egg.js','themes.js','docs/static/docs.js','docs/static/theme-maker.js',...fs.readdirSync('src/js').filter(f=>f.endsWith('.js')).map(f=>'src/js/'+f)];for(const f of files)cp.execFileSync('node',['--check',f],{stdio:'inherit'});console.log('Checked '+files.length+' JS files.');\"",
     "dev": "zola --root docs serve",
-    "prepublishOnly": "npm run check && node -e \"if(!require('fs').existsSync('dist/egg.min.js'))throw new Error('Missing dist/ bundles. Run make dist first.');\""
+    "prepublishOnly": "node -e \"throw new Error('Publish from dist/pkg via make publish (or push a semver git tag).');\""
   },
   "publishConfig": {
     "access": "public"
