@@ -1,51 +1,68 @@
 ---
 name: egg-ui
-description: Use when building or styling web UIs with egg (@asmatrahman/egg) — the zero-dependency, no-build, semantic HTML/CSS/JS UI library with a shadcn/ui aesthetic, 66 components, and 50 curated themes.
+description: Use when building or styling web UIs with Egg UI (@asmatrahman/egg) — the zero-dependency, no-build semantic HTML/CSS/JS UI library with shadcn/ui aesthetics, 66 components, and 50 curated themes.
 ---
 
-# egg UI Agent Skill
+# Egg UI Agent Skill
 
-Build clean, fast, accessible interfaces using **egg** (`@asmatrahman/egg`) — semantic HTML styled out of the box with CSS `@layer` tokens and lightweight Light DOM Web Components. Zero dependencies, zero build step.
+Build clean, fast, accessible interfaces using **Egg UI** (`@asmatrahman/egg`) — semantic HTML styled out of the box with CSS `@layer` tokens and lightweight Light DOM Web Components. Zero runtime dependencies, no build step required.
 
 ## Setup
 
+### CDN / Drop-in (IIFE bundle — works over HTTP, HTTPS, and `file://`)
+
 ```html
-<link rel="stylesheet" href="./egg.css">
-<script type="module" src="./egg.js"></script>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@asmatrahman/egg@1/dist/egg.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@asmatrahman/egg@1/dist/egg.min.js" defer></script>
 ```
 
-Or via npm:
+For local single-file usage, replace the URLs with `./dist/egg.min.css` and `./dist/egg.min.js`. The minified JS bundle is an IIFE that attaches `window.egg` (`toast`, `theme`).
+
+### npm / ESM (requires HTTP server or bundler)
 
 ```js
-import '@asmatrahman/egg/egg.css';
-import '@asmatrahman/egg';
-import { THEMES, applyThemeTokens } from '@asmatrahman/egg/themes'; // optional
+import '@asmatrahman/egg/egg.min.css';
+import '@asmatrahman/egg/egg.min.js';
+
+// Or modular unminified source:
+// import '@asmatrahman/egg/egg.css';
+// import { toast, getTheme, setTheme } from '@asmatrahman/egg';
+
+// Optional 50-theme preset pack:
+import { THEMES, THEME_GROUPS, TOP_10_IDS, applyThemeTokens, clearThemeTokens } from '@asmatrahman/egg/themes';
 ```
 
 ## Core Rules
 
-1. **Semantic HTML first.** Use `<button>`, `<article>`, `<table>`, `<dialog>`, `<details>`, `<fieldset>`, `<legend>`, `<progress>`, `<meter>`, `<nav>`, `<hr>`, and `<kbd>` directly — do NOT wrap static elements in custom divs or utility classes.
-2. **Use `data-*` attributes, not class soup.**
-   - Variants: `data-variant="default | secondary | outline | ghost | destructive | link | success | warning | info"`
-   - Sizes: `data-size="sm | md | lg | icon | icon-sm"`
-   - Layout helpers: `data-container="sm|md|lg|xl"`, `data-stack`, `data-row`, `data-grid`, `data-muted`, `data-numeric`, `data-truncate`
-   - Validation: `data-invalid` on `[data-field]` wrapper **and** `aria-invalid="true"` on the control
-   - Disabled: `data-disabled` on `[data-field]` **and** `disabled` on the control
-   - Icons inside buttons/alerts: `<svg data-icon ...>` (auto-sized to `1em`)
-3. **Never fight CSS specificity.** Base selectors in `egg` use `:where(...)`. Keep overrides inside `@layer utilities` or plain selectors without `!important`.
-4. **Always pair `[hidden]` safely.** `egg` enforces `[hidden] { display: none !important; }` in `@layer base`.
-5. **Motion discipline.** Never use `transition: all`, never animate `scale(0)` (use `scale(0.95)` + `opacity: 0`), keep UI transitions `< 300ms`, gate `:hover` behind `@media (hover: hover) and (pointer: fine)`, and never animate `⌘K` Command Palette open/close.
+1. **Semantic HTML first.** Style `<button>`, `<article>`, `<table>`, `<dialog>`, `<details>`, `<fieldset>`, `<legend>`, `<progress>`, `<meter>`, `<nav>`, `<hr>`, and `<kbd>` directly. Avoid unnecessary wrapper `<div>`s or utility class soup.
+2. **Use `data-*` attributes accurately.**
+   - **Button variants** (`button`, `a[data-button]`): `default | secondary | outline | ghost | destructive` (alias: `danger`) `| link` *(do NOT use `success`, `warning`, or `info` on buttons — those are for badges, alerts, and toasts)*
+   - **Feedback variants** (`[data-badge]`, `[role="alert"]`, `[data-toast]`): `secondary` / `outline` *(badges)*, `success | warning | info | destructive` (aliases: `danger`, `error`)
+   - **Sizes:** buttons `sm | md (default) | lg | icon | icon-sm`; avatars `sm | md (default) | lg | xl`; cards `article[data-size="sm"]` or `[data-card="sm"]`
+   - **Layout helpers:** `data-container="sm|md|lg|xl"`, `data-stack`, `data-row`, `data-grid`, `data-muted`, `data-numeric`, `data-truncate`
+   - **Validation & state:** `data-invalid` on `[data-field]` **and** `aria-invalid="true"` on the control; `data-disabled` on `[data-field]` **and** `disabled` on the control
+   - **Icons:** `<svg data-icon ...>` inside buttons/alerts/menus auto-sizes to `1em`
+3. **Never fight CSS specificity.** Base selectors in Egg UI use `:where(...)`. Place overrides in `@layer utilities` or plain selectors after `egg.min.css` without `!important`.
+4. **Rely on `[hidden]`.** Egg UI enforces `[hidden] { display: none !important; }` in `@layer base`.
+5. **Motion discipline.** Never use `transition: all`, never animate from `scale(0)` (use `scale(0.95)` + `opacity: 0`), keep UI transitions `< 300ms`, gate `:hover` behind `@media (hover: hover) and (pointer: fine)`, respect `prefers-reduced-motion`, and never animate the `⌘K` Command Palette open/close.
 6. **Accessible dialogs & forms.**
-   - Always give `<dialog>` an `aria-labelledby` pointing to its heading.
-   - Use `closedby="any"` for dismissible dialogs/sheets and `closedby="none"` for destructive AlertDialogs.
-   - Use `command="show-modal" | "close"` + `commandfor="<id>"` on `<button type="button">` (never mix `popovertarget` and `commandfor` on the same button).
-   - Inside `<form>`, always set explicit `type="button"` on non-submit buttons.
-7. **Always use `egg`'s own controls.** Prefer `<egg-select>` / `<egg-combobox>` over native `<select>` when custom styling or search is desired, `<egg-code-block>` for copyable code blocks, `<egg-chart>` for simple SVG charts, and `<egg-toggle-group>` for 2–7 option sets.
-8. **Color & Dark Mode.** Use semantic tokens (`--background`, `--foreground`, `--card`, `--popover`, `--primary`, `--secondary`, `--muted`, `--accent`, `--destructive`, `--success`, `--warning`, `--info`, `--border`, `--input`, `--ring`, `--radius`). Never hardcode light/dark colors; use `light-dark(light, dark)`.
+   - Give every `<dialog>` an `aria-labelledby` pointing to its heading.
+   - Use `closedby="any"` for dismissible dialogs/sheets and `closedby="none"` for destructive alert dialogs.
+   - Use `command="show-modal" | "close"` + `commandfor="<id>"` on `<button type="button">` (do not combine `popovertarget` and `commandfor` on the same element).
+   - Always set `type="button"` on non-submit buttons inside `<form>`.
+7. **Prefer Egg UI controls.** Use `<egg-select>` / `<egg-combobox>` for styled/searchable selects, `<egg-code-block>` for copyable code, `<egg-chart>` for simple SVG charts, `<egg-data-table>` for sortable/searchable tables, and `<egg-toggle-group>` for 2–7 option sets.
+8. **Tokens & dark mode.** Use semantic tokens (`--background`, `--foreground`, `--card`, `--popover`, `--primary`, `--secondary`, `--muted`, `--accent`, `--destructive`, `--success`, `--warning`, `--info`, `--border`, `--input`, `--ring`, `--radius`). Never hardcode single-mode colors; use `light-dark(light, dark)`.
 
-## Component Cheat Sheet
+## Registered Elements
 
-### Buttons & Toggle
+- **Custom elements (JS):** `<egg-avatar>`, `<egg-calendar>`, `<egg-carousel>`, `<egg-chart>`, `<egg-code-block>`, `<egg-combobox>`, `<egg-command>`, `<egg-context-menu>`, `<egg-data-table>`, `<egg-date-picker>`, `<egg-direction>`, `<egg-dropdown>`, `<egg-hover-card>`, `<egg-menubar>`, `<egg-nav-menu>`, `<egg-otp>`, `<egg-resizable>`, `<egg-select>`, `<egg-tabs>`, `<egg-theme-toggle>`, `<egg-toggle-group>`
+- **CSS-only custom element:** `<egg-spinner>` (no JS class required)
+- **Runtime API (`window.egg`):** `window.egg.toast` and `window.egg.theme`
+
+## Component Patterns
+
+### Buttons, Spinner & Toggle
 ```html
 <button type="button">Primary</button>
 <button type="button" data-variant="secondary">Secondary</button>
@@ -91,7 +108,7 @@ import { THEMES, applyThemeTokens } from '@asmatrahman/egg/themes'; // optional
 </form>
 ```
 
-### Cards, Alerts, Badges, Empty, Item, Marker
+### Cards, Alerts, Badges, Empty, Item & Marker
 ```html
 <article>
   <header><h3>Title</h3><p>Subtitle</p></header>
@@ -104,11 +121,12 @@ import { THEMES, applyThemeTokens } from '@asmatrahman/egg/themes'; // optional
 
 <div role="alert" data-variant="warning"><strong>Warning</strong><p>Check quota.</p></div>
 <mark data-badge data-variant="success">Paid</mark>
-<div data-empty><div data-empty-icon>📁</div><h4>No items</h4><p>Create one to start.</p><button type="button" data-size="sm">Create</button></div>
+<mark data-badge data-variant="info">Beta</mark>
+<div data-empty><div data-empty-icon>—</div><h4>No items</h4><p>Create one to start.</p><button type="button" data-size="sm">Create</button></div>
 <div data-item data-variant="outline"><span data-marker data-variant="pulse"></span><div data-item-body><strong>API</strong><small>Healthy</small></div></div>
 ```
 
-### Dialog, AlertDialog & Sheet
+### Dialog, Alert Dialog & Sheet
 ```html
 <button type="button" command="show-modal" commandfor="dlg">Open</button>
 <dialog id="dlg" closedby="any" aria-labelledby="dlg-t">
@@ -122,7 +140,7 @@ import { THEMES, applyThemeTokens } from '@asmatrahman/egg/themes'; // optional
 <!-- Sheet / Drawer: add data-sheet="right | left | top | bottom" -->
 ```
 
-### Tabs, Toggle Group, Accordion, Tooltip
+### Tabs, Toggle Group, Accordion & Tooltip
 ```html
 <egg-tabs data-variant="line">
   <div role="tablist"><button type="button" role="tab" aria-selected="true">One</button><button type="button" role="tab">Two</button></div>
@@ -139,7 +157,7 @@ import { THEMES, applyThemeTokens } from '@asmatrahman/egg/themes'; // optional
 <button type="button" data-tooltip="Save changes (⌘S)">Save</button>
 ```
 
-### Dropdown, Select, Combobox, Date Picker, Command
+### Dropdown, Select, Combobox, Date Picker & Command
 ```html
 <egg-dropdown align="end">
   <button type="button" data-variant="outline">Actions</button>
@@ -150,11 +168,19 @@ import { THEMES, applyThemeTokens } from '@asmatrahman/egg/themes'; // optional
   </div>
 </egg-dropdown>
 
+<egg-select name="framework">
+  <button type="button" data-variant="outline"><span data-value-label>Choose framework</span></button>
+  <div role="listbox">
+    <div data-select-group>Web</div>
+    <div role="option" data-value="html" data-label="Plain HTML">Plain HTML</div>
+  </div>
+</egg-select>
+
 <egg-combobox name="theme">
   <button type="button" data-variant="outline"><span data-value-label>Pick theme</span></button>
   <div role="listbox">
     <input type="search" placeholder="Search…">
-    <div data-select-group>Warm</div>
+    <div data-select-group>Warm &amp; Earthy</div>
     <div role="option" data-value="chai" data-label="Chai">Chai</div>
   </div>
 </egg-combobox>
@@ -175,9 +201,25 @@ import { THEMES, applyThemeTokens } from '@asmatrahman/egg/themes'; // optional
 </egg-command>
 ```
 
-### Data Table, Chart, Code Block, Resizable, Carousel, Chat, Trace
+### Data Table, Chart, Code Block, Resizable, Carousel, Chat & Trace
 ```html
-<figure data-table><table><thead><tr><th>Name</th><th data-align="end">Amount</th></tr></thead><tbody><tr><td>Acme</td><td data-align="end">$250</td></tr></tbody></table></figure>
+<egg-data-table>
+  <input type="search" placeholder="Filter rows…">
+  <figure data-table>
+    <table>
+      <thead><tr><th data-sort>Name</th><th data-sort data-align="end">Amount</th></tr></thead>
+      <tbody><tr><td>Acme</td><td data-align="end">$250</td></tr></tbody>
+    </table>
+  </figure>
+  <div data-row>
+    <small data-dt-info></small>
+    <div data-row>
+      <button type="button" data-dt-prev data-variant="outline" data-size="sm">Prev</button>
+      <button type="button" data-dt-next data-variant="outline" data-size="sm">Next</button>
+    </div>
+  </div>
+</egg-data-table>
+
 <egg-chart type="area" values="12,48,36,72,64" values2="8,24,18,40,32" labels="Mon,Tue,Wed,Thu,Fri"></egg-chart>
 <egg-code-block filename="app.js" lang="js"><pre><code>console.log('hi');</code></pre></egg-code-block>
 <egg-resizable split="40"><div data-pane>Left</div><div data-pane>Right</div></egg-resizable>
@@ -186,20 +228,35 @@ import { THEMES, applyThemeTokens } from '@asmatrahman/egg/themes'; // optional
 <div data-trace><div data-trace-step data-status="done"><details><summary>Step 1</summary><p>OK</p></details></div></div>
 ```
 
-### Toast API
+## Runtime JS API
+
+### Toast
 ```js
 window.egg.toast('Title', { description: 'Details', action: { label: 'Undo', onClick() {} } });
-window.egg.toast.success('Saved!');
-window.egg.toast.info('Heads up');       // Blue info icon & border tint
+window.egg.toast.success('Saved');
+window.egg.toast.info('Update available');
 window.egg.toast.warning('Low space');
 window.egg.toast.error('Failed');
-window.egg.toast('Hi!', { icon: '👏' }); // Custom emoji or inline <svg>
 window.egg.toast.setPosition('top-center'); // top-left | top-center | top-right | bottom-left | bottom-center | bottom-right
-window.egg.toast.promise(fetch('/api'), { loading: 'Saving…', success: 'Done!', error: 'Error' });
+window.egg.toast.promise(fetch('/api'), { loading: 'Saving…', success: 'Done', error: 'Error' });
+window.egg.toast.clear();
 ```
 
-### Theming
-Override tokens in `:root` after `egg.css` (`--radius` supports `0` to `2rem`; when applying `--radius` to a scoped container rather than `:root`, also set `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-xl`).
+Custom `icon` values starting with `<svg` render as SVG markup; plain strings (e.g. emoji) render safely via `textContent`.
+
+### Theme
+```html
+<egg-theme-toggle></egg-theme-toggle>
+```
+
+```js
+window.egg.theme.get();        // 'system' | 'light' | 'dark'
+window.egg.theme.set('dark');  // persists to localStorage and dispatches 'egg:theme'
+```
+
+## Theming
+
+Override tokens in `:root` after `egg.min.css`. `--radius` supports `0` to `2rem`. When applying `--radius` to a scoped container instead of `:root`, also override `--radius-sm`, `--radius-md`, `--radius-lg`, and `--radius-xl`.
 
 ```css
 :root {
@@ -211,5 +268,8 @@ Override tokens in `:root` after `egg.css` (`--radius` supports `0` to `2rem`; w
 ```
 
 ## Links
+- Docs: https://asmatrahman.github.io/egg/
+- Components: https://asmatrahman.github.io/egg/components/
+- Theme Maker: https://asmatrahman.github.io/egg/theme-maker/
 - GitHub: https://github.com/asmatrahman/egg
 - Author: Asmat Rahman — https://asmatrahman.com

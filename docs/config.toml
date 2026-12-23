@@ -6,12 +6,6 @@ build_search_index = false
 generate_sitemap = true
 generate_robots_txt = true
 
-[markdown]
-highlight_code = false
-
-[markdown.highlighting]
-theme = "one-dark-pro"
-
 [extra]
 author = "Asmat Rahman"
 author_url = "https://asmatrahman.com"
